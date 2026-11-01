@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+
+<html lang="zh">
+<head>
+<meta charset="utf-8"/>
+<title>People | SMARTWorks</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&amp;display=swap" rel="stylesheet"/>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        /* 保持原有的鼠标样式 */
+        a, button, .nav-link, [role="button"], .cursor-zoom-in {
+            cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'><defs><linearGradient id='pill_hover' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' style='stop-color:%233b82f6;'/><stop offset='100%' style='stop-color:%231d4ed8;'/></linearGradient><filter id='glow_hover'><feGaussianBlur stdDeviation='2' result='coloredBlur'/><feMerge><feMergeNode in='coloredBlur'/><feMergeNode in='SourceGraphic'/></feMerge></filter></defs><g transform='rotate(-45 24 24) scale(1.2)' filter='url(%23glow_hover)'><rect x='14' y='18' width='20' height='12' rx='6' fill='url(%23pill_hover)' stroke='white' stroke-width='2'/><path d='M24 18v12' stroke='white' stroke-width='1.5' opacity='0.8'/></g></svg>") 24 24, pointer;
+        }
+        /* === 新增：模态框打开时禁止背景滚动 === */
+        body.modal-open {
+            overflow: hidden;
+        }
+    </style>
+<link href="/smartworks-demo/static/public-demo.css" rel="stylesheet"/></head>
+<body class="bg-slate-50">
+<header class="flex justify-between items-center px-12 py-5 border-b border-slate-100 bg-white sticky top-0 z-40 shadow-sm">
+<div class="flex items-center gap-3">
+<img alt="SMARTWorks Logo" class="w-24 h-24 object-cover" src="/smartworks-demo/static/logo4.png"/>
+<div class="font-extrabold text-2xl tracking-tight text-slate-900">SMARTWorks</div>
+<span class="bg-blue-50 text-blue-600 px-2 py-0.5 rounded text-[10px] font-black uppercase">Platform</span>
+</div>
+<nav class="flex items-center">
+<a class="nav-link text-slate-600 hover:text-blue-500 px-4 py-2 font-semibold transition-all" href="/smartworks-demo/">About</a>
+<a class="nav-link text-slate-600 hover:text-blue-500 px-4 py-2 font-semibold transition-all" href="/smartworks-demo/#modules">Modules</a>
+<a class="nav-link active bg-pink-500 text-white px-4 py-2 rounded-lg font-semibold shadow-md" href="/smartworks-demo/people/">People</a>
+<a class="btn-join bg-gradient-to-r from-blue-600 to-indigo-600 text-white px-6 py-2 rounded-lg font-bold ml-4 hover:opacity-90 transition-all" href="mailto:elviscuihan@g.ucla.edu?subject=SMARTWorks">Join Community</a>
+</nav>
+</header><aside class="public-demo-status"><span>Public browser demo · Python services run locally</span><nav aria-label="Demo resources"><a href="/smartworks-demo/design/">Design workspace</a><a href="/smartworks-demo/examples/">Saved results</a><a href="https://github.com/ElvisCuiHan/SMARTWorks">Development repository (private)</a><a href="/smartworks-demo/licenses/">Licenses</a></nav></aside>
+<main class="max-w-6xl mx-auto px-6 py-20">
+<h1 class="text-4xl font-light mb-12 tracking-widest uppercase text-slate-800 border-b-2 border-blue-500 inline-block pb-2">
+            Our Team
+        </h1>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<div class="group bg-white rounded-3xl p-8 border border-slate-100 shadow-sm hover:shadow-2xl transition-all duration-500 flex flex-col h-full">
+<div class="flex flex-col items-center text-center flex-grow">
+<div class="w-48 h-48 mb-6 overflow-hidden rounded-full border-4 border-slate-50 flex-shrink-0">
+<img alt="Yating Zou" class="w-full h-full object-cover" src="/smartworks-demo/static/yating.jpeg"/>
+</div>
+<h3 class="text-2xl font-extrabold text-slate-900">Yating Zou</h3>
+<p class="text-blue-600 font-medium mb-2">PhD Candidate in Biostatistics</p>
+<span class="bg-slate-100 text-slate-600 text-[10px] px-3 py-1 rounded-full uppercase font-bold tracking-widest mb-4">
+                            Author / Core Developer
+                        </span>
+<p class="text-slate-500 text-sm leading-relaxed mb-8 max-w-xs">
+                            专注于生物统计建模与交互式数据可视化开发，负责 SMARTWorks 平台的架构设计与实现。
+                        </p>
+</div>
+<div class="flex gap-4 justify-center mt-auto pt-4">
+<a class="p-2 bg-slate-50 rounded-full hover:bg-blue-500 hover:text-white transition-colors" href="https://scholar.google.com/citations?user=8iEtZZoAAAAJ&amp;hl=en&amp;oi=ao">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"></path></svg>
+</a>
+<a class="p-2 bg-slate-50 rounded-full hover:bg-slate-900 hover:text-white transition-colors" href="https://github.com/yatingz205">
+<svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg>
+</a>
+</div>
+</div>
+<div class="group bg-white rounded-3xl p-8 border border-slate-100 shadow-sm hover:shadow-2xl transition-all duration-500 flex flex-col h-full">
+<div class="flex flex-col items-center text-center flex-grow">
+<div class="w-48 h-48 mb-6 overflow-hidden rounded-full border-4 border-slate-50 flex-shrink-0">
+<img alt="Elvis Han Cui" class="w-full h-full object-cover" src="/smartworks-demo/static/elvis.png"/>
+</div>
+<h3 class="text-2xl font-extrabold text-slate-900">Elvis Han Cui</h3>
+<p class="text-blue-600 font-medium mb-2">PhD in Biostatistics</p>
+<span class="bg-slate-100 text-slate-600 text-[10px] px-3 py-1 rounded-full uppercase font-bold tracking-widest mb-4">
+                            Author / Lead Researcher
+                        </span>
+<p class="text-slate-500 text-sm leading-relaxed mb-8 max-w-xs">
+                            专注于 AI 驱动的临床试验设计（SMARTs）与动态治疗策略（DTR）研究，致力于利用 AI 优化医疗决策。
+                        </p>
+<button class="mb-8 w-full max-w-[320px] cursor-zoom-in focus:outline-none group/card" onclick="openModal('/static/elvis_card.png')" title="Click to zoom in">
+<img alt="Elvis Han Cui Business Card" class="w-full rounded-xl shadow-md group-hover/card:shadow-lg group-hover/card:opacity-95 transition-all duration-300 border border-slate-200" src="/smartworks-demo/static/elvis_card.png"/>
+</button>
+</div>
+<div class="flex gap-4 justify-center mt-auto pt-4">
+<a class="p-2 bg-slate-50 rounded-full hover:bg-blue-500 hover:text-white transition-colors" href="https://faculty.sites.uci.edu/neuroinformatics/lab-members/">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"></path></svg>
+</a>
+<a class="p-2 bg-slate-50 rounded-full hover:bg-slate-900 hover:text-white transition-colors" href="https://github.com/ElvisCuiHan">
+<svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg>
+</a>
+</div>
+</div>
+</div>
+</main>
+<div class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 transition-opacity duration-300 opacity-0" id="imageModal" onclick="closeModalOnClickOutside(event)">
+<button class="absolute top-6 right-8 text-white hover:text-slate-300 focus:outline-none z-10" onclick="closeModal()">
+<svg class="h-10 w-10" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</button>
+<div class="relative max-w-5xl w-full h-full flex items-center justify-center pointer-events-none">
+<img alt="Zoomed Card" class="max-h-full max-w-full object-contain rounded-lg shadow-2xl border-2 border-white/10 pointer-events-auto scale-95 transition-transform duration-300" id="modalImage" src=""/>
+</div>
+</div>
+<script>
+        const modal = document.getElementById('imageModal');
+        const modalImg = document.getElementById('modalImage');
+        const body = document.body;
+
+        // 打开模态框函数，接收图片地址作为参数
+        function openModal(imgSrc) {
+            // 设置图片源
+            modalImg.src = imgSrc;
+            // 显示模态框 (移除 hidden 类)
+            modal.classList.remove('hidden');
+            // 强制重绘以触发过渡动画 (一个小技巧)
+            void modal.offsetWidth;
+            // 设置不透明度和缩放以显示动画
+            modal.classList.remove('opacity-0');
+            modalImg.classList.remove('scale-95');
+            // 禁止背景滚动
+            body.classList.add('modal-open');
+        }
+
+        // 关闭模态框函数
+        function closeModal() {
+            // 开始隐藏动画
+            modal.classList.add('opacity-0');
+            modalImg.classList.add('scale-95');
+            // 恢复背景滚动
+            body.classList.remove('modal-open');
+
+            // 等待动画结束后再隐藏元素 (300ms 与 CSS duration 一致)
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modalImg.src = ''; // 清空图片源
+            }, 300);
+        }
+
+        // 点击背景关闭，但点击图片本身不关闭
+        function closeModalOnClickOutside(event) {
+            // 如果点击的目标是模态框背景层本身 (而不是里面的图片)
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+        // 监听 ESC 键关闭模态框
+        document.addEventListener('keydown', function(event) {
+            if (event.key === "Escape" && !modal.classList.contains('hidden')) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+
+<html lang="zh">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>SMARTWorks | AI-Driven Clinical Design</title>
+<link href="/smartworks-demo/static/logo4.png" rel="icon" type="image/png"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&amp;family=Fira+Code&amp;display=swap" rel="stylesheet"/>
+<style>
+    /* =========================
+       GLOBAL
+    ========================== */
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #ffffff;
+      color: #1e293b;
+      margin: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* 让锚点滚动时给 sticky header 留空间 */
+    .scroll-mt-40 {
+      scroll-margin-top: 140px;
+    }
+
+    /* =========================
+       UTILITIES
+    ========================== */
+    /* 隐藏滚动条，但允许内容滚动 (适用 Chrome, Safari, Opera) */
+    .scrollbar-hide::-webkit-scrollbar {
+      display: none;
+    }
+    /* 隐藏滚动条 (适用 IE, Edge, Firefox) */
+    .scrollbar-hide {
+      -ms-overflow-style: none;  /* IE and Edge */
+      scrollbar-width: none;  /* Firefox */
+    }
+
+    /* =========================
+       CURSOR
+    ========================== */
+    html, body, * {
+      cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'><defs><linearGradient id='pill' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' stop-color='%2360a5fa'/><stop offset='100%25' stop-color='%232563eb'/></linearGradient><filter id='glow'><feGaussianBlur stdDeviation='1.5' result='b'/><feMerge><feMergeNode in='b'/><feMergeNode in='SourceGraphic'/></feMerge></filter></defs><g transform='rotate(-45 24 24)' filter='url(%23glow)'><rect x='14' y='18' width='20' height='12' rx='6' fill='url(%23pill)' stroke='white' stroke-width='1.5'/><path d='M24 18v12' stroke='white' stroke-width='1' opacity='0.5'/></g></svg>") 24 24, auto !important;
+    }
+
+    a, button, .nav-link, [role="button"], .code-cell {
+      cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'><defs><linearGradient id='pillh' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' stop-color='%233b82f6'/><stop offset='100%25' stop-color='%231d4ed8'/></linearGradient><filter id='glowh'><feGaussianBlur stdDeviation='2' result='b'/><feMerge><feMergeNode in='b'/><feMergeNode in='SourceGraphic'/></feMerge></filter></defs><g transform='rotate(-45 24 24) scale(1.2)' filter='url(%23glowh)'><rect x='14' y='18' width='20' height='12' rx='6' fill='url(%23pillh)' stroke='white' stroke-width='2'/><path d='M24 18v12' stroke='white' stroke-width='1.5' opacity='0.85'/></g></svg>") 24 24, pointer !important;
+    }
+
+    /* =========================
+       NAV
+    ========================== */
+    .nav-link {
+      padding: 8px 16px;
+      border-radius: 10px;
+      color: #64748b;
+      font-size: 14px;
+      font-weight: 700;
+      transition: all .2s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-link:hover {
+      background-color: #f1f5f9;
+      color: #0f172a;
+      transform: translateY(-1px);
+    }
+
+    .btn-join {
+      background: linear-gradient(135deg, #4f46e5, #3b82f6);
+      color: white !important;
+      margin-left: 8px;
+      box-shadow: 0 14px 30px -20px rgba(59,130,246,.8);
+    }
+
+    /* =========================
+       HERO
+    ========================== */
+    .hero-banner {
+      position: relative;
+      width: 100%;
+      height: 650px;
+      display: flex;
+      align-items: center;
+      background: cornflowerblue;
+      overflow: hidden;
+      background-size: cover;
+    }
+
+    .hero-image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.4;
+      z-index: 0;
+      filter: brightness(.95) saturate(1.1);
+    }
+
+    .hero-spotlight {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: radial-gradient(
+        circle 160px at var(--x, 50%) var(--y, 50%),
+        rgba(59,130,246,0.22),
+        rgba(167,139,250,0.35),
+        transparent 85%
+      );
+      pointer-events: none;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(to right, rgba(2,6,23,0.92), rgba(2,6,23,0.5));
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 48px;
+      color: white;
+    }
+
+    /* =========================
+       CARDS (Core Modules)
+    ========================== */
+    .module-card {
+      position: relative;
+      border-radius: 24px;
+      background: #ffffff;
+      overflow: hidden;
+      min-height: 230px;
+      transition: all .35s ease;
+    }
+
+    /* 外层发光层 */
+    .module-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      padding: 1.5px; /* 控制边框厚度 */
+      border-radius: 24px;
+      background: linear-gradient(
+        135deg,
+        rgba(59,130,246,0.6),
+        rgba(168,85,247,0.6),
+        rgba(59,130,246,0.6)
+      );
+      -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+              mask-composite: exclude;
+      opacity: 0.4;
+      transition: opacity .35s ease;
+    }
+
+    /* hover 时增强发光 */
+    .module-card:hover::before {
+      opacity: 1;
+      animation: glowMove 2.5s linear infinite;
+    }
+
+    /* 发光流动动画 */
+    @keyframes glowMove {
+      0% { filter: hue-rotate(0deg); }
+      100% { filter: hue-rotate(360deg); }
+    }
+
+    /* hover 上浮并变蓝 */
+    .module-card:hover {
+      transform: translateY(-12px);
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      border-color: transparent;
+      box-shadow: 0 40px 90px -40px rgba(59,130,246,.8);
+    }
+
+    /* 圆形icon */
+    .module-badge {
+      width: 50px;
+      height: 50px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(59,130,246,.10);
+      border: 1px solid rgba(59,130,246,.18);
+      transition: all .35s;
+    }
+
+    .module-card:hover .module-badge {
+      background: rgba(255,255,255,.20);
+      border-color: rgba(255,255,255,.30);
+      transform: scale(1.1);
+    }
+
+    .sap-module {
+      background:
+        radial-gradient(circle at 82% 10%, rgba(20,184,166,.18), transparent 34%),
+        linear-gradient(135deg, #ffffff 0%, #f8fbff 52%, #eef7ff 100%);
+    }
+
+    .sequoia-module {
+      background:
+        radial-gradient(circle at 86% 8%, rgba(16,185,129,.18), transparent 34%),
+        radial-gradient(circle at 12% 92%, rgba(34,211,238,.15), transparent 38%),
+        linear-gradient(135deg, #ffffff 0%, #f8fbff 52%, #f0fdfa 100%);
+    }
+
+    .sequoia-module::after {
+      content: "";
+      position: absolute;
+      right: -46px;
+      top: -50px;
+      width: 152px;
+      height: 152px;
+      border-radius: 999px;
+      background: conic-gradient(from 145deg, rgba(37,99,235,.18), rgba(34,211,238,.25), rgba(16,185,129,.26), rgba(37,99,235,.18));
+      opacity: .8;
+      transition: transform .35s ease, opacity .35s ease;
+    }
+
+    .sequoia-module:hover::after {
+      transform: scale(1.18) rotate(18deg);
+      opacity: .95;
+    }
+
+    .sap-module::after {
+      content: "";
+      position: absolute;
+      right: -48px;
+      top: -48px;
+      width: 150px;
+      height: 150px;
+      border-radius: 999px;
+      background: conic-gradient(from 160deg, rgba(37,99,235,.18), rgba(20,184,166,.28), rgba(249,115,22,.16), rgba(37,99,235,.18));
+      filter: blur(.5px);
+      opacity: .8;
+      transition: transform .35s ease, opacity .35s ease;
+    }
+
+    .sap-module:hover::after {
+      transform: scale(1.18) rotate(18deg);
+      opacity: .95;
+    }
+
+    .module-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      border-radius: 999px;
+      padding: .35rem .7rem;
+      font-size: .68rem;
+      font-weight: 900;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      background: rgba(14,165,233,.10);
+      color: #0369a1;
+      border: 1px solid rgba(14,165,233,.20);
+      transition: all .35s ease;
+    }
+
+    .module-card:hover .module-kicker {
+      color: white;
+      background: rgba(255,255,255,.16);
+      border-color: rgba(255,255,255,.28);
+    }
+
+    .module-action {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      margin-top: 1.25rem;
+      font-size: .82rem;
+      font-weight: 900;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: #2563eb;
+      transition: all .35s ease;
+    }
+
+    .module-card:hover .module-action {
+      color: white;
+      transform: translateX(4px);
+    }
+
+    .module-lane {
+      margin-bottom: 2.25rem;
+    }
+
+    .module-lane-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      color: #0f172a;
+    }
+
+    .module-lane-heading h3 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 900;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .module-lane-heading p {
+      margin: 0;
+      color: #64748b;
+      font-size: .92rem;
+      font-weight: 650;
+      max-width: 680px;
+      text-align: right;
+    }
+
+    .module-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.4rem;
+    }
+
+    .module-grid.compact {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .module-card.compact-card {
+      min-height: 250px;
+      border-radius: 20px;
+    }
+
+    .module-card.roadmap-card {
+      min-height: 230px;
+      background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+      opacity: .84;
+    }
+
+    .module-card.roadmap-card:hover {
+      transform: translateY(-6px);
+      background: linear-gradient(135deg, #f8fafc, #eef2ff);
+      box-shadow: 0 24px 70px -48px rgba(59,130,246,.65);
+    }
+
+    .module-card.roadmap-card:hover h3,
+    .module-card.roadmap-card:hover p,
+    .module-card.roadmap-card:hover .module-action {
+      color: #0f172a;
+    }
+
+    .analytics-module {
+      background:
+        radial-gradient(circle at 84% 10%, rgba(245,158,11,.17), transparent 34%),
+        linear-gradient(135deg, #ffffff 0%, #fffdf7 52%, #f8fbff 100%);
+    }
+
+    .reporting-module {
+      background:
+        radial-gradient(circle at 84% 10%, rgba(14,165,233,.16), transparent 34%),
+        linear-gradient(135deg, #ffffff 0%, #f8fbff 52%, #f6fffb 100%);
+    }
+
+    .status-note {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      margin-top: 1rem;
+      color: #64748b;
+      font-size: .75rem;
+      font-weight: 900;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .module-card:hover .status-note {
+      color: rgba(255,255,255,.88);
+    }
+
+    .roadmap-card:hover .status-note {
+      color: #64748b;
+    }
+
+    @media (max-width: 1024px) {
+      .module-grid,
+      .module-grid.compact {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .module-lane-heading {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+      .module-lane-heading p {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .module-grid,
+      .module-grid.compact {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* =========================
+       LIVE ANALYTICS PANEL
+    ========================== */
+    .live-analytics-container {
+      perspective: 1000px;
+    }
+
+    .live-panel {
+      transition: transform .6s cubic-bezier(0.23, 1, 0.32, 1);
+      transform-style: preserve-3d;
+    }
+
+    .live-analytics-container:hover .live-panel {
+      transform: rotateY(-3deg) rotateX(-2deg);
+    }
+
+    /* Loading overlay */
+    .loading-overlay {
+      display: none;
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,0.75);
+      backdrop-filter: blur(6px);
+      z-index: 20;
+      align-items: center;
+      justify-content: center;
+      border-radius: 1.5rem;
+    }
+
+    /* Code cell */
+    .code-cell {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid #6366f1;
+      border-radius: 12px;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+      user-select: none;
+    }
+
+    .code-cell:hover {
+      border-color: #6366f1;
+      transform: translateX(4px);
+      box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.1);
+      background: #f8faff;
+    }
+
+    .code-cell:active {
+      transform: scale(0.98) translateX(4px);
+    }
+
+    .play-icon {
+      width: 28px;
+      height: 28px;
+      background: #cbd5e1;
+      border-radius: 8px;
+      margin-right: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+    }
+
+    /* Chart area styling */
+    #chart-area {
+      background: radial-gradient(circle at top left, #ffffff, #f8fafc);
+      border: 1px solid #e2e8f0;
+      box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.05);
+    }
+
+/* ✅ Plotly 容器高度（避免塌陷） */
+    #actual-graph {
+      min-height: 280px; /* 从 420px 改为 320px */
+    }
+
+    #actual-graph .plotly-graph-div {
+      width: 100% !important;
+      height: 280px !important; /* 从 420px 改为 320px */
+    }
+  </style>
+<link href="/smartworks-demo/static/public-demo.css" rel="stylesheet"/></head>
+<body>
+<header class="flex justify-between items-center px-12 py-5 border-b border-slate-100 bg-white sticky top-0 z-50 shadow-sm">
+<div class="flex items-center gap-3">
+<img alt="SMARTWorks Logo" class="w-24 h-24 object-cover" src="/smartworks-demo/static/logo4.png"/>
+<div class="font-extrabold text-2xl tracking-tight text-slate-900">SMARTWorks</div>
+<span class="bg-blue-50 text-blue-600 px-2 py-0.5 rounded text-[10px] font-black uppercase">Platform</span>
+</div>
+<nav class="flex items-center gap-2">
+<a class="nav-link active bg-pink-500 text-white px-4 py-2 rounded-lg font-semibold shadow-md" href="#">About</a>
+<a class="nav-link text-slate-600 hover:text-blue-500 px-4 py-2 font-semibold transition-all" href="#modules">Modules</a>
+<a class="nav-link text-slate-600 hover:text-blue-500 px-4 py-2 font-semibold transition-all" href="/smartworks-demo/people/">People</a>
+<a class="nav-link btn-join font-bold px-6 py-2 ml-2" href="mailto:elviscuihan@g.ucla.edu?subject=SMARTWorks">Join Community</a>
+</nav>
+</header><aside class="public-demo-status"><span>Public browser demo · Python services run locally</span><nav aria-label="Demo resources"><a href="/smartworks-demo/design/">Design workspace</a><a href="/smartworks-demo/examples/">Saved results</a><a href="https://github.com/ElvisCuiHan/SMARTWorks">Development repository (private)</a><a href="/smartworks-demo/licenses/">Licenses</a></nav></aside>
+<section class="hero-banner" id="hero">
+<video autoplay="" class="hero-image" loop="" muted="" playsinline="" poster="/smartworks-demo/static/hi.jpg">
+<source src="/smartworks-demo/static/hi2.mp4" type="video/mp4"/>
+</video>
+<div class="hero-spotlight" id="spotlight"></div>
+<div class="hero-overlay"></div>
+<div class="hero-content">
+<h1 class="text-7xl font-black mb-6 tracking-tighter leading-[1.1]">
+        Advancing Clinical <br/>
+<span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-400 to-emerald-400">
+          Decision Science.
+        </span>
+</h1>
+<p class="text-xl text-slate-200/80 max-w-2xl mb-12 leading-relaxed">
+        Integrating <strong>AI-driven insights</strong> with Sequential Multiple Assignment Randomized Trials.
+        Designed to keep protocol, simulation, SAP, DTR learning, and reporting tied to the same adaptive intervention.
+      </p>
+<div class="flex gap-6">
+<a class="bg-blue-600 hover:bg-blue-500 text-white px-10 py-4 rounded-xl font-bold transition-all shadow-lg shadow-blue-900/30" href="#modules">
+          Get Started
+        </a>
+<a class="bg-white/5 hover:bg-white/10 backdrop-blur-xl text-white border border-white/20 px-10 py-4 rounded-xl transition-all uppercase text-sm font-extrabold tracking-widest antialiased" href="/smartworks-demo/luq/">
+          Learn Methodology
+        </a>
+</div>
+</div>
+</section>
+<main class="max-w-6xl mx-auto px-6 py-24">
+<div class="scroll-mt-40" id="modules"></div>
+<h2 class="text-3xl font-bold mb-12 text-slate-800 flex items-center gap-3">
+<span class="w-2 h-8 bg-blue-600 rounded-full"></span>
+      Core Modules
+    </h2>
+<section aria-labelledby="live-modules" class="module-lane">
+<div class="module-lane-heading">
+<h3 id="live-modules">Browser demonstration</h3>
+<p>Public research demonstration.</p>
+</div>
+<div class="module-grid">
+<a class="module-card sequoia-module group p-7 block" href="/smartworks-demo/sequoia/">
+<div class="relative z-10 flex items-start justify-between gap-4 mb-8">
+<div class="module-badge">
+<img alt="" class="w-9 h-9 object-contain" src="/smartworks-demo/static/sequoia_logo.svg"/>
+</div>
+<span class="module-kicker">Core module</span>
+</div>
+<h3 class="relative z-10 text-3xl font-extrabold text-slate-900 mb-5 group-hover:text-white transition">
+            SEQUOIA
+          </h3>
+<p class="relative z-10 text-slate-600 leading-relaxed group-hover:text-white/90 transition">Edit SMART designs and download data templates. Numerical fitting runs in the local Python application.</p>
+<div class="relative z-10 module-action">Open module <span aria-hidden="true">→</span></div>
+</a>
+<a class="module-card sap-module group p-7 block" href="/smartworks-demo/sap/">
+<div class="relative z-10 flex items-start justify-between gap-4 mb-8">
+<div class="module-badge">
+<span class="text-2xl">SAP</span>
+</div>
+<span class="module-kicker">SAPAI bridge</span>
+</div>
+<h3 class="relative z-10 text-3xl font-extrabold text-slate-900 mb-5 group-hover:text-white transition">
+            SAP Automation
+          </h3>
+<p class="relative z-10 text-slate-600 leading-relaxed group-hover:text-white/90 transition">Preview SAP Studio and a saved synthetic SAP example. AI generation runs in the local Streamlit application.</p>
+<div class="relative z-10 module-action">Open module <span aria-hidden="true">→</span></div>
+</a>
+</div>
+</section>
+<section aria-labelledby="statistical-engines" class="module-lane">
+<div class="module-lane-heading">
+<h3 id="statistical-engines">Statistical engines</h3>
+<p>Dissertation-backed specifications for robust design diagnostics and auditable outputs.</p>
+</div>
+<div class="module-grid">
+<a class="module-card analytics-module compact-card group p-7 block" href="/smartworks-demo/analytics/">
+<div class="relative z-10 flex items-start justify-between gap-4 mb-8">
+<div class="module-badge">
+<span class="text-lg font-black">A</span>
+</div>
+<span class="module-kicker">Spec</span>
+</div>
+<h3 class="relative z-10 text-3xl font-extrabold text-slate-900 mb-5 group-hover:text-white transition">
+            Advanced Analytics
+          </h3>
+<p class="relative z-10 text-slate-600 leading-relaxed group-hover:text-white/90 transition">
+            Sequential robust optimal design, dual criteria, sensitivity functions,
+            and DTR/policy learning diagnostics.
+          </p>
+<div class="relative z-10 module-action">Open specification <span aria-hidden="true">→</span></div>
+</a>
+<a class="module-card reporting-module compact-card group p-7 block" href="/smartworks-demo/reporting/">
+<div class="relative z-10 flex items-start justify-between gap-4 mb-8">
+<div class="module-badge">
+<span class="text-lg font-black">R</span>
+</div>
+<span class="module-kicker">Spec</span>
+</div>
+<h3 class="relative z-10 text-3xl font-extrabold text-slate-900 mb-5 group-hover:text-white transition">
+            Reproducible Reporting
+          </h3>
+<p class="relative z-10 text-slate-600 leading-relaxed group-hover:text-white/90 transition">
+            Design tables, efficiency diagnostics, sensitivity plots, provenance,
+            and practical-constraint audit notes.
+          </p>
+<div class="relative z-10 module-action">Open specification <span aria-hidden="true">→</span></div>
+</a>
+</div>
+</section>
+<section aria-labelledby="roadmap-interfaces" class="module-lane mb-20">
+<div class="module-lane-heading">
+<h3 id="roadmap-interfaces">Roadmap interfaces</h3>
+<p>Defined interfaces kept visible without overstating implementation status.</p>
+</div>
+<div class="module-grid compact">
+<a class="module-card roadmap-card compact-card p-7 block" href="/smartworks-demo/protocol/">
+<div class="module-badge mb-8">
+<span class="text-lg font-black">P</span>
+</div>
+<h3 class="text-2xl font-extrabold text-slate-900 mb-4">
+            Protocol / Plan
+          </h3>
+<p class="text-slate-600 leading-relaxed">
+            Structured study language for eligibility, response rules, stages, and regimes.
+          </p>
+<div class="status-note">Executable renderer</div>
+</a>
+<article class="module-card roadmap-card compact-card p-7">
+<div class="module-badge mb-8">
+<span class="text-lg font-black">S</span>
+</div>
+<h3 class="text-2xl font-extrabold text-slate-900 mb-4">
+            Simulation
+          </h3>
+<p class="text-slate-600 leading-relaxed">
+            Scenario generator for histories, preference signals, operating characteristics, and policy comparisons.
+          </p>
+<div class="status-note">Executable release example</div>
+</article>
+</div>
+</section>
+<h2 class="text-3xl font-bold mb-12 text-slate-800 flex items-center gap-3">
+<span class="w-2 h-8 bg-emerald-500 rounded-full"></span>
+      Live Analytics
+    </h2>
+<div class="live-analytics-container">
+<div class="bg-white p-12 rounded-3xl border border-slate-100 shadow-2xl live-panel relative">
+<div class="loading-overlay" id="loading">
+<span class="text-blue-600 font-bold animate-pulse">Generating Visualization...</span>
+</div>
+<div class="mt-2 mb-6">
+<div class="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
+<div class="h-2 w-0 bg-emerald-500 transition-all duration-200" id="progress-bar"></div>
+</div>
+<div class="text-xs text-slate-400 mt-2" id="progress-text">Idle</div>
+</div>
+<div class="mb-10 space-y-4">
+<div class="code-cell group" onclick="runImport()" role="button">
+<div class="play-icon group-hover:bg-indigo-600 group-hover:scale-110 transition-all flex-shrink-0">
+<svg class="w-3 h-3 fill-current" viewbox="0 0 24 24">
+<path d="M8 5v14l11-7z"></path>
+</svg>
+</div>
+<div class="flex-1 font-mono text-sm md:text-base overflow-x-auto whitespace-nowrap scrollbar-hide">
+<span class="text-pink-500 font-bold">import</span>
+<span class="text-slate-800">smartworks</span>
+<span class="text-pink-500 font-bold">as</span>
+<span class="text-indigo-600">sw</span>
+</div>
+<span class="text-[10px] font-bold text-slate-300 uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity ml-2 flex-shrink-0">
+              Run Cell
+            </span>
+</div>
+<div class="code-cell group" onclick="runViz()" role="button">
+<div class="play-icon group-hover:bg-indigo-600 group-hover:scale-110 transition-all flex-shrink-0">
+<svg class="w-3 h-3 fill-current" viewbox="0 0 24 24">
+<path d="M8 5v14l11-7z"></path>
+</svg>
+</div>
+<div class="flex-1 font-mono text-sm md:text-base overflow-x-auto whitespace-nowrap scrollbar-hide">
+<span class="text-indigo-600">sw</span>.<span class="text-blue-500">visualize_trial</span>(data, engine=<span class="text-emerald-600">'AI_Optimized'</span>)
+            </div>
+<span class="text-[10px] font-bold text-slate-300 uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity ml-2 flex-shrink-0">
+              Run Cell
+            </span>
+</div>
+</div>
+<div class="p-6 rounded-2xl border border-dashed border-slate-200 min-h-[320px]" id="chart-area">
+<p class="text-slate-400" id="placeholder-text">
+            Click the code above to run simulation...
+          </p>
+<div class="hidden w-full" id="actual-graph">
+<div> <div class="plotly-graph-div" id="9e855051-9518-42ac-b3b5-77cf7d4ca9b1" style="height:100%; width:100%;"></div> <script type="text/javascript">                                    window.PLOTLYENV=window.PLOTLYENV || {};                                    if (document.getElementById("9e855051-9518-42ac-b3b5-77cf7d4ca9b1")) {                    Plotly.newPlot(                        "9e855051-9518-42ac-b3b5-77cf7d4ca9b1",                        [{"customdata":[[5.96,118.0,"Dragon"],[5.95,117.0,"Dragon"],[5.58,117.0,"Dragon"],[5.57,120.0,"Dragon"],[5.68,119.0,"Dragon"],[5.7,118.0,"Dragon"],[5.87,117.0,"Dragon"],[5.68,118.0,"Dragon"],[5.9,119.0,"Dragon"],[6.18,118.0,"Dragon"],[5.68,117.0,"Dragon"],[5.98,120.0,"Dragon"],[5.72,117.0,"Dragon"],[5.82,119.0,"Dragon"],[5.64,117.0,"Dragon"],[5.63,119.0,"Dragon"],[5.91,119.0,"Dragon"]],"hovertemplate":"Zodiac=%{customdata[2]}\u003cbr\u003eHbA1c=%{customdata[0]}\u003cbr\u003eSBP=%{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"Dragon","marker":{"color":"rgba(0,0,0,0.35)","line":{"color":"white","width":0},"opacity":0.18,"size":22,"symbol":"circle"},"mode":"markers","name":"Dragon","orientation":"v","showlegend":false,"x":[5.96,5.95,5.58,5.57,5.68,5.7,5.87,5.68,5.9,6.18,5.68,5.98,5.72,5.82,5.64,5.63,5.91],"xaxis":"x","y":[118.0,117.0,117.0,120.0,119.0,118.0,117.0,118.0,119.0,118.0,117.0,120.0,117.0,119.0,117.0,119.0,119.0],"yaxis":"y","type":"scatter"},{"customdata":[[7.03,97.0,"Tiger"],[7.01,96.0,"Tiger"],[7.18,99.0,"Tiger"],[7.28,99.0,"Tiger"],[7.23,97.0,"Tiger"],[6.51,98.0,"Tiger"],[6.48,98.0,"Tiger"],[7.07,97.0,"Tiger"],[7.11,97.0,"Tiger"],[6.88,98.0,"Tiger"],[7.27,97.0,"Tiger"],[7.11,98.0,"Tiger"],[7.12,98.0,"Tiger"],[6.9,98.0,"Tiger"],[7.04,98.0,"Tiger"],[6.8,98.0,"Tiger"],[6.85,98.0,"Tiger"],[7.0,99.0,"Tiger"],[6.93,98.0,"Tiger"],[6.97,96.0,"Tiger"]],"hovertemplate":"Zodiac=%{customdata[2]}\u003cbr\u003eHbA1c=%{customdata[0]}\u003cbr\u003eSBP=%{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"Tiger","marker":{"color":"rgba(0,0,0,0.35)","line":{"color":"white","width":0},"opacity":0.18,"size":22,"symbol":"circle"},"mode":"markers","name":"Tiger","orientation":"v","showlegend":false,"x":[7.03,7.01,7.18,7.28,7.23,6.51,6.48,7.07,7.11,6.88,7.27,7.11,7.12,6.9,7.04,6.8,6.85,7.0,6.93,6.97],"xaxis":"x","y":[97.0,96.0,99.0,99.0,97.0,98.0,98.0,97.0,97.0,98.0,97.0,98.0,98.0,98.0,98.0,98.0,98.0,99.0,98.0,96.0],"yaxis":"y","type":"scatter"},{"customdata":[[10.03,151.0,"Horse"],[10.08,151.0,"Horse"],[9.66,151.0,"Horse"],[9.94,149.0,"Horse"],[9.65,150.0,"Horse"],[9.45,150.0,"Horse"],[9.94,151.0,"Horse"],[9.57,149.0,"Horse"],[9.7,150.0,"Horse"],[9.09,150.0,"Horse"],[9.71,151.0,"Horse"],[9.95,150.0,"Horse"],[9.75,152.0,"Horse"],[9.39,149.0,"Horse"],[9.42,151.0,"Horse"],[9.34,149.0,"Horse"],[9.55,150.0,"Horse"],[9.35,150.0,"Horse"],[9.88,150.0,"Horse"],[9.8,151.0,"Horse"],[9.49,150.0,"Horse"],[9.86,151.0,"Horse"],[9.68,151.0,"Horse"],[9.35,150.0,"Horse"],[9.58,151.0,"Horse"],[9.56,148.0,"Horse"],[9.37,150.0,"Horse"],[9.49,150.0,"Horse"],[9.48,149.0,"Horse"]],"hovertemplate":"Zodiac=%{customdata[2]}\u003cbr\u003eHbA1c=%{customdata[0]}\u003cbr\u003eSBP=%{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"Horse","marker":{"color":"rgba(0,0,0,0.35)","line":{"color":"white","width":0},"opacity":0.18,"size":22,"symbol":"circle"},"mode":"markers","name":"Horse","orientation":"v","showlegend":false,"x":[10.03,10.08,9.66,9.94,9.65,9.45,9.94,9.57,9.7,9.09,9.71,9.95,9.75,9.39,9.42,9.34,9.55,9.35,9.88,9.8,9.49,9.86,9.68,9.35,9.58,9.56,9.37,9.49,9.48],"xaxis":"x","y":[151.0,151.0,151.0,149.0,150.0,150.0,151.0,149.0,150.0,150.0,151.0,150.0,152.0,149.0,151.0,149.0,150.0,150.0,150.0,151.0,150.0,151.0,151.0,150.0,151.0,148.0,150.0,150.0,149.0],"yaxis":"y","type":"scatter"},{"customdata":[[10.64,126.0,"Mouse"],[10.57,125.0,"Mouse"],[10.62,124.0,"Mouse"],[10.51,124.0,"Mouse"],[10.48,126.0,"Mouse"],[10.77,125.0,"Mouse"],[11.0,126.0,"Mouse"],[10.59,125.0,"Mouse"],[10.43,123.0,"Mouse"],[10.61,124.0,"Mouse"],[10.52,124.0,"Mouse"],[10.68,125.0,"Mouse"],[10.77,124.0,"Mouse"]],"hovertemplate":"Zodiac=%{customdata[2]}\u003cbr\u003eHbA1c=%{customdata[0]}\u003cbr\u003eSBP=%{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"Mouse","marker":{"color":"rgba(0,0,0,0.35)","line":{"color":"white","width":0},"opacity":0.18,"size":22,"symbol":"circle"},"mode":"markers","name":"Mouse","orientation":"v","showlegend":false,"x":[10.64,10.57,10.62,10.51,10.48,10.77,11.0,10.59,10.43,10.61,10.52,10.68,10.77],"xaxis":"x","y":[126.0,125.0,124.0,124.0,126.0,125.0,126.0,125.0,123.0,124.0,124.0,125.0,124.0],"yaxis":"y","type":"scatter"},{"customdata":[[8.15,132.0,"Monkey"],[8.79,132.0,"Monkey"],[8.52,134.0,"Monkey"],[8.9,131.0,"Monkey"],[8.4,132.0,"Monkey"],[7.78,135.0,"Monkey"],[8.79,133.0,"Monkey"],[8.27,133.0,"Monkey"],[8.78,134.0,"Monkey"],[8.09,131.0,"Monkey"],[8.18,133.0,"Monkey"],[8.52,133.0,"Monkey"],[7.96,131.0,"Monkey"],[8.68,132.0,"Monkey"],[8.69,132.0,"Monkey"],[8.59,132.0,"Monkey"],[8.33,132.0,"Monkey"],[8.52,129.0,"Monkey"],[8.37,134.0,"Monkey"],[8.79,131.0,"Monkey"]],"hovertemplate":"Zodiac=%{customdata[2]}\u003cbr\u003eHbA1c=%{customdata[0]}\u003cbr\u003eSBP=%{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"Monkey","marker":{"color":"rgba(0,0,0,0.35)","line":{"color":"white","width":0},"opacity":0.18,"size":22,"symbol":"circle"},"mode":"markers","name":"Monkey","orientation":"v","showlegend":false,"x":[8.15,8.79,8.52,8.9,8.4,7.78,8.79,8.27,8.78,8.09,8.18,8.52,7.96,8.68,8.69,8.59,8.33,8.52,8.37,8.79],"xaxis":"x","y":[132.0,132.0,134.0,131.0,132.0,135.0,133.0,133.0,134.0,131.0,133.0,133.0,131.0,132.0,132.0,132.0,132.0,129.0,134.0,131.0],"yaxis":"y","type":"scatter"},{"customdata":[[6.46,141.0,"Rooster"],[6.45,141.0,"Rooster"],[6.55,142.0,"Rooster"],[6.12,142.0,"Rooster"],[6.37,143.0,"Rooster"],[6.26,142.0,"Rooster"],[6.09,143.0,"Rooster"],[6.38,143.0,"Rooster"],[6.63,142.0,"Rooster"],[6.49,142.0,"Rooster"],[6.51,143.0,"Rooster"],[6.45,143.0,"Rooster"],[6.52,142.0,"Rooster"],[6.58,143.0,"Rooster"],[6.3,143.0,"Rooster"],[6.46,141.0,"Rooster"],[6.46,141.0,"Rooster"],[6.19,142.0,"Rooster"],[6.23,142.0,"Rooster"],[6.45,143.0,"Rooster"],[6.37,141.0,"Rooster"]],"hovertemplate":"Zodiac=%{customdata[2]}\u003cbr\u003eHbA1c=%{customdata[0]}\u003cbr\u003eSBP=%{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"Rooster","marker":{"color":"rgba(0,0,0,0.35)","line":{"color":"white","width":0},"opacity":0.18,"size":22,"symbol":"circle"},"mode":"markers","name":"Rooster","orientation":"v","showlegend":false,"x":[6.46,6.45,6.55,6.12,6.37,6.26,6.09,6.38,6.63,6.49,6.51,6.45,6.52,6.58,6.3,6.46,6.46,6.19,6.23,6.45,6.37],"xaxis":"x","y":[141.0,141.0,142.0,142.0,143.0,142.0,143.0,143.0,142.0,142.0,143.0,143.0,142.0,143.0,143.0,141.0,141.0,142.0,142.0,143.0,141.0],"yaxis":"y","type":"scatter"},{"customdata":[[5.96,118.0,"Dragon"],[5.95,117.0,"Dragon"],[5.58,117.0,"Dragon"],[5.57,120.0,"Dragon"],[5.68,119.0,"Dragon"],[5.7,118.0,"Dragon"],[5.87,117.0,"Dragon"],[5.68,118.0,"Dragon"],[5.9,119.0,"Dragon"],[6.18,118.0,"Dragon"],[5.68,117.0,"Dragon"],[5.98,120.0,"Dragon"],[5.72,117.0,"Dragon"],[5.82,119.0,"Dragon"],[5.64,117.0,"Dragon"],[5.63,119.0,"Dragon"],[5.91,119.0,"Dragon"]],"hovertemplate":"Zodiac=%{customdata[2]}\u003cbr\u003eHbA1c=%{customdata[0]}\u003cbr\u003eSBP=%{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"Dragon","marker":{"color":"rgb(95, 70, 144)","symbol":"circle","line":{"color":"white","width":2.0},"opacity":0.95,"size":12},"mode":"markers","name":"Dragon","orientation":"v","showlegend":true,"x":[5.96,5.95,5.58,5.57,5.68,5.7,5.87,5.68,5.9,6.18,5.68,5.98,5.72,5.82,5.64,5.63,5.91],"xaxis":"x","y":[118.0,117.0,117.0,120.0,119.0,118.0,117.0,118.0,119.0,118.0,117.0,120.0,117.0,119.0,117.0,119.0,119.0],"yaxis":"y","type":"scatter"},{"customdata":[[7.03,97.0,"Tiger"],[7.01,96.0,"Tiger"],[7.18,99.0,"Tiger"],[7.28,99.0,"Tiger"],[7.23,97.0,"Tiger"],[6.51,98.0,"Tiger"],[6.48,98.0,"Tiger"],[7.07,97.0,"Tiger"],[7.11,97.0,"Tiger"],[6.88,98.0,"Tiger"],[7.27,97.0,"Tiger"],[7.11,98.0,"Tiger"],[7.12,98.0,"Tiger"],[6.9,98.0,"Tiger"],[7.04,98.0,"Tiger"],[6.8,98.0,"Tiger"],[6.85,98.0,"Tiger"],[7.0,99.0,"Tiger"],[6.93,98.0,"Tiger"],[6.97,96.0,"Tiger"]],"hovertemplate":"Zodiac=%{customdata[2]}\u003cbr\u003eHbA1c=%{customdata[0]}\u003cbr\u003eSBP=%{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"Tiger","marker":{"color":"rgb(29, 105, 150)","symbol":"circle","line":{"color":"white","width":2.0},"opacity":0.95,"size":12},"mode":"markers","name":"Tiger","orientation":"v","showlegend":true,"x":[7.03,7.01,7.18,7.28,7.23,6.51,6.48,7.07,7.11,6.88,7.27,7.11,7.12,6.9,7.04,6.8,6.85,7.0,6.93,6.97],"xaxis":"x","y":[97.0,96.0,99.0,99.0,97.0,98.0,98.0,97.0,97.0,98.0,97.0,98.0,98.0,98.0,98.0,98.0,98.0,99.0,98.0,96.0],"yaxis":"y","type":"scatter"},{"customdata":[[10.03,151.0,"Horse"],[10.08,151.0,"Horse"],[9.66,151.0,"Horse"],[9.94,149.0,"Horse"],[9.65,150.0,"Horse"],[9.45,150.0,"Horse"],[9.94,151.0,"Horse"],[9.57,149.0,"Horse"],[9.7,150.0,"Horse"],[9.09,150.0,"Horse"],[9.71,151.0,"Horse"],[9.95,150.0,"Horse"],[9.75,152.0,"Horse"],[9.39,149.0,"Horse"],[9.42,151.0,"Horse"],[9.34,149.0,"Horse"],[9.55,150.0,"Horse"],[9.35,150.0,"Horse"],[9.88,150.0,"Horse"],[9.8,151.0,"Horse"],[9.49,150.0,"Horse"],[9.86,151.0,"Horse"],[9.68,151.0,"Horse"],[9.35,150.0,"Horse"],[9.58,151.0,"Horse"],[9.56,148.0,"Horse"],[9.37,150.0,"Horse"],[9.49,150.0,"Horse"],[9.48,149.0,"Horse"]],"hovertemplate":"Zodiac=%{customdata[2]}\u003cbr\u003eHbA1c=%{customdata[0]}\u003cbr\u003eSBP=%{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"Horse","marker":{"color":"rgb(56, 166, 165)","symbol":"circle","line":{"color":"white","width":2.0},"opacity":0.95,"size":12},"mode":"markers","name":"Horse","orientation":"v","showlegend":true,"x":[10.03,10.08,9.66,9.94,9.65,9.45,9.94,9.57,9.7,9.09,9.71,9.95,9.75,9.39,9.42,9.34,9.55,9.35,9.88,9.8,9.49,9.86,9.68,9.35,9.58,9.56,9.37,9.49,9.48],"xaxis":"x","y":[151.0,151.0,151.0,149.0,150.0,150.0,151.0,149.0,150.0,150.0,151.0,150.0,152.0,149.0,151.0,149.0,150.0,150.0,150.0,151.0,150.0,151.0,151.0,150.0,151.0,148.0,150.0,150.0,149.0],"yaxis":"y","type":"scatter"},{"customdata":[[10.64,126.0,"Mouse"],[10.57,125.0,"Mouse"],[10.62,124.0,"Mouse"],[10.51,124.0,"Mouse"],[10.48,126.0,"Mouse"],[10.77,125.0,"Mouse"],[11.0,126.0,"Mouse"],[10.59,125.0,"Mouse"],[10.43,123.0,"Mouse"],[10.61,124.0,"Mouse"],[10.52,124.0,"Mouse"],[10.68,125.0,"Mouse"],[10.77,124.0,"Mouse"]],"hovertemplate":"Zodiac=%{customdata[2]}\u003cbr\u003eHbA1c=%{customdata[0]}\u003cbr\u003eSBP=%{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"Mouse","marker":{"color":"rgb(15, 133, 84)","symbol":"circle","line":{"color":"white","width":2.0},"opacity":0.95,"size":12},"mode":"markers","name":"Mouse","orientation":"v","showlegend":true,"x":[10.64,10.57,10.62,10.51,10.48,10.77,11.0,10.59,10.43,10.61,10.52,10.68,10.77],"xaxis":"x","y":[126.0,125.0,124.0,124.0,126.0,125.0,126.0,125.0,123.0,124.0,124.0,125.0,124.0],"yaxis":"y","type":"scatter"},{"customdata":[[8.15,132.0,"Monkey"],[8.79,132.0,"Monkey"],[8.52,134.0,"Monkey"],[8.9,131.0,"Monkey"],[8.4,132.0,"Monkey"],[7.78,135.0,"Monkey"],[8.79,133.0,"Monkey"],[8.27,133.0,"Monkey"],[8.78,134.0,"Monkey"],[8.09,131.0,"Monkey"],[8.18,133.0,"Monkey"],[8.52,133.0,"Monkey"],[7.96,131.0,"Monkey"],[8.68,132.0,"Monkey"],[8.69,132.0,"Monkey"],[8.59,132.0,"Monkey"],[8.33,132.0,"Monkey"],[8.52,129.0,"Monkey"],[8.37,134.0,"Monkey"],[8.79,131.0,"Monkey"]],"hovertemplate":"Zodiac=%{customdata[2]}\u003cbr\u003eHbA1c=%{customdata[0]}\u003cbr\u003eSBP=%{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"Monkey","marker":{"color":"rgb(115, 175, 72)","symbol":"circle","line":{"color":"white","width":2.0},"opacity":0.95,"size":12},"mode":"markers","name":"Monkey","orientation":"v","showlegend":true,"x":[8.15,8.79,8.52,8.9,8.4,7.78,8.79,8.27,8.78,8.09,8.18,8.52,7.96,8.68,8.69,8.59,8.33,8.52,8.37,8.79],"xaxis":"x","y":[132.0,132.0,134.0,131.0,132.0,135.0,133.0,133.0,134.0,131.0,133.0,133.0,131.0,132.0,132.0,132.0,132.0,129.0,134.0,131.0],"yaxis":"y","type":"scatter"},{"customdata":[[6.46,141.0,"Rooster"],[6.45,141.0,"Rooster"],[6.55,142.0,"Rooster"],[6.12,142.0,"Rooster"],[6.37,143.0,"Rooster"],[6.26,142.0,"Rooster"],[6.09,143.0,"Rooster"],[6.38,143.0,"Rooster"],[6.63,142.0,"Rooster"],[6.49,142.0,"Rooster"],[6.51,143.0,"Rooster"],[6.45,143.0,"Rooster"],[6.52,142.0,"Rooster"],[6.58,143.0,"Rooster"],[6.3,143.0,"Rooster"],[6.46,141.0,"Rooster"],[6.46,141.0,"Rooster"],[6.19,142.0,"Rooster"],[6.23,142.0,"Rooster"],[6.45,143.0,"Rooster"],[6.37,141.0,"Rooster"]],"hovertemplate":"Zodiac=%{customdata[2]}\u003cbr\u003eHbA1c=%{customdata[0]}\u003cbr\u003eSBP=%{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"Rooster","marker":{"color":"rgb(237, 173, 8)","symbol":"circle","line":{"color":"white","width":2.0},"opacity":0.95,"size":12},"mode":"markers","name":"Rooster","orientation":"v","showlegend":true,"x":[6.46,6.45,6.55,6.12,6.37,6.26,6.09,6.38,6.63,6.49,6.51,6.45,6.52,6.58,6.3,6.46,6.46,6.19,6.23,6.45,6.37],"xaxis":"x","y":[141.0,141.0,142.0,142.0,143.0,142.0,143.0,143.0,142.0,142.0,143.0,143.0,142.0,143.0,143.0,141.0,141.0,142.0,142.0,143.0,141.0],"yaxis":"y","type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmapgl":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmapgl"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"xaxis":{"anchor":"y","domain":[0.0,1.0],"title":{"text":"HbA1c (%)"},"showgrid":true,"gridcolor":"#F0F0F0","zeroline":false,"showline":true,"linecolor":"black"},"yaxis":{"anchor":"x","domain":[0.0,1.0],"title":{"text":"SBP (mmHg)"},"showgrid":true,"gridcolor":"#F0F0F0","zeroline":false,"showline":true,"linecolor":"black"},"legend":{"title":{"text":""},"tracegroupgap":0,"orientation":"h","yanchor":"bottom","y":1.02,"xanchor":"center","x":0.5},"margin":{"t":60,"l":40,"r":20,"b":40},"paper_bgcolor":"white","plot_bgcolor":"white"},                        {"displayModeBar": false, "responsive": true}                    )                };                            </script> </div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<footer class="bg-slate-100 text-white py-20 mt-20">
+<div class="max-w-6xl mx-auto px-6 text-center">
+<div class="flex flex-wrap justify-center items-center gap-8 md:gap-16 mb-10">
+<a href="https://www.ucla.edu" rel="noopener noreferrer" target="_blank">
+<img alt="UCLA" class="h-12 md:h-20 object-contain brightness-110 contrast-110 transition duration-300 ease-out hover:scale-110 hover:brightness-125 hover:drop-shadow-[0_0_20px_rgba(59,130,246,0.6)]" src="/smartworks-demo/static/ucla.png"/>
+</a>
+<a href="https://www.zju.edu.cn" rel="noopener noreferrer" target="_blank">
+<img alt="Zhejiang University" class="h-12 md:h-20 object-contain brightness-110 contrast-110 transition duration-300 ease-out hover:scale-110 hover:brightness-125 hover:drop-shadow-[0_0_20px_rgba(59,130,246,0.6)]" src="/smartworks-demo/static/zju.png"/>
+</a>
+<a href="https://www.unc.edu" rel="noopener noreferrer" target="_blank">
+<img alt="UNC Chapel Hill" class="h-12 md:h-20 object-contain brightness-110 contrast-110 transition duration-300 ease-out hover:scale-110 hover:brightness-125 hover:drop-shadow-[0_0_20px_rgba(59,130,246,0.6)]" src="/smartworks-demo/static/unc.png"/>
+</a>
+</div>
+<p class="text-slate-900 text-sm tracking-wide">
+        © 2026 SMARTWorks Laboratory · Authors: Elvis Han Cui and Yating Zou
+      </p>
+</div>
+</footer>
+<script>
+    /* hero 鼠标聚光 */
+    const hero = document.getElementById('hero');
+    const spotlight = document.getElementById('spotlight');
+
+    hero.addEventListener('mousemove', (e) => {
+      const rect = hero.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * 100;
+      const y = ((e.clientY - rect.top) / rect.height) * 100;
+      spotlight.style.setProperty('--x', `${x}%`);
+      spotlight.style.setProperty('--y', `${y}%`);
+    });
+
+    /* nav active */
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    navLinks.forEach(link => {
+      link.addEventListener('click', function () {
+        navLinks.forEach(nav => {
+          nav.classList.remove('active', 'bg-pink-500', 'text-white');
+          nav.classList.add('text-slate-600');
+        });
+
+        this.classList.add('active', 'bg-pink-500', 'text-white');
+        this.classList.remove('text-slate-600');
+      });
+    });
+
+    // ===== progress bar =====
+    let importDone = false;
+    let progressTimer = null;
+
+    function setProgress(pct, text) {
+      const bar = document.getElementById('progress-bar');
+      const t = document.getElementById('progress-text');
+      if (bar) bar.style.width = `${Math.max(0, Math.min(100, pct))}%`;
+      if (t) t.textContent = text || '';
+    }
+
+    function fakeProgress(durationMs = 900) {
+      const start = performance.now();
+      clearInterval(progressTimer);
+      setProgress(0, 'Importing smartworks...');
+      progressTimer = setInterval(() => {
+        const ratio = Math.min(1, (performance.now() - start) / durationMs);
+        const pct = Math.round(100 * (1 - Math.pow(1 - ratio, 3)));
+        setProgress(pct, `Importing smartworks... ${pct}%`);
+        if (ratio >= 1) {
+          clearInterval(progressTimer);
+          setProgress(100, 'smartworks imported ✅');
+        }
+      }, 30);
+    }
+
+    function runImport() {
+      importDone = false;
+      fakeProgress(900);
+      setTimeout(() => { importDone = true; }, 900);
+    }
+
+    // ===== second line: fetch a new plot each time =====
+    async function runViz() {
+      const loading = document.getElementById('loading');
+      const placeholder = document.getElementById('placeholder-text');
+      const graph = document.getElementById('actual-graph');
+
+      if (!importDone) {
+        setProgress(25, 'Tip: click import first.');
+        return;
+      }
+
+      loading.style.display = 'flex';
+      setProgress(100, 'Generating visualization...');
+
+      try {
+        const res = await fetch('/smartworks-demo/examples/graph.json', { cache: 'no-store' });
+        graph.classList.remove('hidden');
+        graph.innerHTML = `<div id="plotly-target" style="width:100%;height:420px;"></div>`;
+
+        const fig = await res.json();
+        await Plotly.newPlot(
+          'plotly-target',
+          fig.data,
+          fig.layout,
+          { displayModeBar: false, responsive: true }
+        );
+
+        placeholder.style.display = 'none';
+        loading.style.display = 'none';
+
+        if (window.Plotly) {
+          const plotDiv = graph.querySelector('.plotly-graph-div');
+          if (plotDiv) Plotly.Plots.resize(plotDiv);
+        }
+
+        setProgress(100, 'Visualization ready ✅');
+      } catch (e) {
+        loading.style.display = 'none';
+        setProgress(0, 'Failed to generate visualization.');
+        console.error(e);
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const graph = document.getElementById('actual-graph');
+      const placeholder = document.getElementById('placeholder-text');
+
+      if (graph && graph.innerHTML.trim().length > 0) {
+        graph.classList.remove('hidden');
+        if (placeholder) placeholder.style.display = 'none';
+
+        if (window.Plotly) {
+          const plotDiv = graph.querySelector('.plotly-graph-div');
+          if (plotDiv) Plotly.Plots.resize(plotDiv);
+        }
+      }
+    });
+  </script>
+</body>
+</html>

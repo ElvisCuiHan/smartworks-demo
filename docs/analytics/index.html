@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Advanced Analytics | SMARTWorks</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&amp;family=Fira+Code:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      color: #0f172a;
+      background:
+        radial-gradient(760px 380px at 8% -10%, rgba(245, 158, 11, 0.14), transparent 58%),
+        radial-gradient(720px 380px at 94% 0%, rgba(37, 99, 235, 0.10), transparent 62%),
+        linear-gradient(180deg, #f8fbff 0%, #ffffff 54%, #f8fafc 100%);
+    }
+    .shell {
+      width: min(1120px, calc(100vw - 40px));
+      margin: 0 auto;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.35rem 0 1rem;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: .9rem;
+      color: #0f172a;
+      text-decoration: none;
+    }
+    .brand img {
+      width: 56px;
+      height: 56px;
+      object-fit: contain;
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.08);
+    }
+    .brand-title {
+      font-size: 1.75rem;
+      font-weight: 900;
+      letter-spacing: 0;
+      line-height: 1;
+    }
+    .brand-sub {
+      margin-top: .35rem;
+      color: #94a3b8;
+      font-size: .7rem;
+      font-weight: 900;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: .55rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      padding: 0 .9rem;
+      border-radius: 999px;
+      color: #64748b;
+      font-size: .9rem;
+      font-weight: 850;
+      text-decoration: none;
+    }
+    .nav a:hover {
+      color: #0f172a;
+      background: rgba(255, 255, 255, 0.82);
+    }
+    .spec-card {
+      margin: 2.2rem 0 4rem;
+      padding: clamp(2rem, 5vw, 4.5rem);
+      border-radius: 24px;
+      background: rgba(255, 255, 255, .92);
+      border: 1px solid rgba(226, 232, 240, .92);
+      box-shadow: 0 32px 80px rgba(30, 41, 59, .08), 0 16px 40px rgba(245, 158, 11, 0.08);
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(300px, .72fr);
+      gap: 3rem;
+      align-items: start;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      padding: .42rem 1rem;
+      border-radius: 999px;
+      color: #d97706;
+      background: rgba(245, 158, 11, 0.10);
+      border: 1px solid rgba(245, 158, 11, 0.22);
+      font-size: .74rem;
+      font-weight: 900;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      margin-bottom: 1.75rem;
+    }
+    .chip::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #d97706;
+      box-shadow: 0 0 0 6px rgba(245, 158, 11, 0.10);
+    }
+    h1 {
+      margin: 0;
+      color: #0f172a;
+      font-size: clamp(2.2rem, 4vw, 3.45rem);
+      font-weight: 900;
+      letter-spacing: 0;
+      line-height: 1.04;
+    }
+    .summary {
+      margin: 1.35rem 0 0;
+      color: #475569;
+      font-size: 1.08rem;
+      font-weight: 650;
+      line-height: 1.75;
+      max-width: 690px;
+    }
+    .formula {
+      margin: 0;
+      padding: 1.2rem;
+      border-radius: 14px;
+      color: #0f172a;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      font-family: "Fira Code", monospace;
+      font-size: .88rem;
+      font-weight: 700;
+      line-height: 1.65;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 2.25rem;
+    }
+    .panel {
+      min-height: 180px;
+      padding: 1.2rem;
+      border-radius: 14px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 16px 34px rgba(15, 23, 42, .05);
+    }
+    .panel h2 {
+      margin: 0 0 .9rem;
+      font-size: .78rem;
+      font-weight: 900;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: #d97706;
+    }
+    .panel ul {
+      margin: 0;
+      padding-left: 1.05rem;
+      color: #475569;
+      line-height: 1.6;
+      font-weight: 650;
+    }
+    .action-row {
+      display: flex;
+      gap: .85rem;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+    }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 1.15rem;
+      border-radius: 12px;
+      font-size: .9rem;
+      font-weight: 900;
+      text-decoration: none;
+      color: #fff;
+      background: linear-gradient(135deg, #d97706, #2563eb);
+      box-shadow: 0 18px 32px -22px #d97706;
+    }
+    .button.secondary {
+      color: #334155;
+      background: rgba(255, 255, 255, .9);
+      border: 1px solid rgba(148, 163, 184, .28);
+      box-shadow: none;
+    }
+    @media (max-width: 900px) {
+      .topbar { align-items: flex-start; flex-direction: column; }
+      .nav { justify-content: flex-start; }
+      .hero, .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+<link href="/smartworks-demo/static/public-demo.css" rel="stylesheet"/></head>
+<body>
+<header class="shell topbar">
+<a class="brand" href="/smartworks-demo/">
+<img alt="SMARTWorks logo" src="/smartworks-demo/static/logo4.png"/>
+<div>
+<div class="brand-title">SMARTWorks</div>
+<div class="brand-sub">Analytics Spec</div>
+</div>
+</a>
+<nav aria-label="SMARTWorks navigation" class="nav">
+<a href="/smartworks-demo/">Home</a>
+<a href="/smartworks-demo/sequoia/">SEQUOIA</a>
+<a href="/smartworks-demo/sap/">SAPAuto</a>
+<a href="/smartworks-demo/people/">People</a>
+</nav>
+</header><aside class="public-demo-status"><span>Public browser demo · Python services run locally</span><nav aria-label="Demo resources"><a href="/smartworks-demo/design/">Design workspace</a><a href="/smartworks-demo/examples/">Saved results</a><a href="https://github.com/ElvisCuiHan/SMARTWorks">Development repository (private)</a><a href="/smartworks-demo/licenses/">Licenses</a></nav></aside>
+<main class="shell">
+<section class="spec-card">
+<div class="hero">
+<div>
+<div class="chip">Dissertation-backed specification</div>
+<h1>Advanced Analytics</h1>
+<p class="summary">A statistical engine layer for robust design diagnostics, policy learning, and sensitivity checks. The first concrete case study comes from the sequential robust optimal design work in Elvis Han Cui's dissertation.</p>
+<div class="action-row">
+<a class="button" href="/smartworks-demo/sequoia/">Start from SEQUOIA</a>
+<a class="button secondary" href="/smartworks-demo/">Back to SMARTWorks</a>
+</div>
+</div>
+<pre class="formula">Stage-II robust design
+xi_2* = arg max_{xi_2} K^{-1} sum_k Phi{M(xi_1, xi_2; theta_k)}
+
+Dual criterion
+Phi_dual = alpha Phi_D + (1 - alpha) Phi_c
+
+Diagnostic target
+sensitivity(x) &lt;= 0 across the design space</pre>
+</div>
+<div class="grid">
+<section class="panel">
+<h2>Inputs</h2>
+<ul>
+<li>Stage-I design, outcomes, and fitted nominal parameter sets</li>
+<li>Optimality target: D, c, or dual criterion</li>
+<li>Practical constraints: control dose, endpoint dose, budget, and feasibility</li>
+</ul>
+</section>
+<section class="panel">
+<h2>Computation</h2>
+<ul>
+<li>Construct Fisher-information summaries across plausible parameter values</li>
+<li>Search robust Stage-II allocations under design-space constraints</li>
+<li>Compare uniform, locally optimal, robust D, and robust dual designs</li>
+</ul>
+</section>
+<section class="panel">
+<h2>Outputs</h2>
+<ul>
+<li>Efficiency table and sensitivity function diagnostics</li>
+<li>Bias, standard error, coverage, and selection-stability summaries</li>
+<li>Bridge to LUQ, Q-learning, and downstream policy-value comparisons</li>
+</ul>
+</section>
+</div>
+</section>
+</main>
+</body>
+</html>

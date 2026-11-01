@@ -1,0 +1,4 @@
+[
+  { "name": "Preference-Aware 3-Stage Depression SMART", "file": "example-smart-depression-preference.json" },
+  { "name": "2-Stage Depression SMART", "file": "example-smart-depression.json" }
+]

@@ -1,0 +1,45 @@
+.public-demo-status {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 8px 20px; padding: 12px max(20px, calc((100% - 1120px) / 2));
+  background: #edf5ef; border-block: 1px solid #d4e4d7; color: #244f38;
+  font: 500 13px/1.5 system-ui, sans-serif; letter-spacing: 0;
+}
+.public-demo-status nav { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.public-demo-status a { color: #174d79; text-decoration: underline; text-underline-offset: 3px; }
+.public-page { margin: 0; color: #202824; background: #fff; font: 15px/1.6 system-ui, sans-serif; }
+.public-page * { box-sizing: border-box; letter-spacing: 0; }
+.public-page header, .public-page main { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+.public-page header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-block: 18px; border-bottom: 1px solid #dde3df; }
+.public-page header a { color: #174d79; text-decoration: none; }
+.public-page .brand { display: flex; align-items: center; gap: 10px; font-size: 21px; font-weight: 800; color: #15211a; }
+.public-page .brand img { width: 48px; height: 48px; object-fit: contain; }
+.public-page header nav { display: flex; flex-wrap: wrap; gap: 12px 20px; }
+.public-page main { padding-block: 28px 64px; }
+.public-page h1 { font-size: 30px; line-height: 1.2; margin: 0 0 12px; }
+.public-page h2 { font-size: 20px; margin: 30px 0 12px; }
+.public-page .scope { border-left: 3px solid #2b7755; padding-left: 14px; margin-block: 16px 24px; max-width: 850px; color: #52615a; }
+.public-page .controls, .public-page .downloads { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin-block: 20px; }
+.public-page select, .public-page button, .public-page .downloads a { font: inherit; min-height: 38px; border-radius: 4px; }
+.public-page select { border: 1px solid #aab8ae; padding: 6px 10px; background: #fff; max-width: 100%; }
+.public-page button { padding: 6px 14px; border: 1px solid #aab8ae; background: #fff; cursor: pointer; }
+.public-page button[aria-pressed="true"] { color: #fff; background: #246448; border-color: #246448; }
+.public-page .downloads a { display: inline-flex; align-items: center; color: #174d79; text-underline-offset: 3px; }
+.public-page .table-scroll { overflow-x: auto; }
+.public-page table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.public-page th, .public-page td { text-align: left; padding: 12px 10px; border-bottom: 1px solid #dde3df; }
+.public-page th { color: #52615a; font-size: 13px; }
+.public-page .weight-cell { min-width: 130px; }
+.public-page .weight-track { height: 8px; background: #e8eeea; width: 130px; margin-top: 6px; }
+.public-page .weight-fill { height: 8px; background: #2b7755; }
+.public-page pre { white-space: pre-wrap; overflow-wrap: anywhere; font: 14px/1.7 ui-monospace, monospace; padding: 20px 0; border-block: 1px solid #dde3df; }
+.public-page .evidence { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.public-page figure { margin: 16px 0; }
+.public-page figure img { display: block; width: 100%; height: auto; }
+.public-page figcaption { color: #52615a; font-size: 13px; margin-top: 8px; }
+.public-page .preview-image { max-width: 700px; }
+@media (max-width: 650px) {
+  .public-page header, .public-page main { width: calc(100% - 28px); }
+  .public-page .evidence { grid-template-columns: 1fr; }
+  .public-page h1 { font-size: 26px; }
+  .public-page th, .public-page td { padding: 10px 8px; }
+}

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Saved simulation results | SMARTWorks</title>
+<link href="/smartworks-demo/static/public-demo.css" rel="stylesheet"/>
+</head>
+<body class="public-page">
+<header>
+<a class="brand" href="/smartworks-demo/"><img alt="" src="/smartworks-demo/static/logo4.png"/>SMARTWorks</a>
+<nav><a href="/smartworks-demo/design/">Design workspace</a><a href="/smartworks-demo/sap/">SAP Studio</a><a href="/smartworks-demo/people/">People</a></nav>
+</header>
+<main>
+<h1>Saved simulation example</h1>
+<p class="scope">Simulated data. Saved Python output, not a new online fit. The model used 600 calibration subjects and 120 independent test subjects with four outcomes and three collection stages. These records are separate from any files opened in the design workspace.</p>
+<div class="controls">
+<label>Decision stage <select aria-label="Decision stage" id="stage"></select></label>
+<label>Simulated subject <select aria-label="Simulated subject" id="subject"></select></label>
+<span id="count" role="status"></span>
+</div>
+<div class="table-scroll">
+<table><thead><tr><th>Outcome</th><th>Estimated weight</th><th>SD</th><th>Conditional 95% interval</th></tr></thead><tbody id="weights"></tbody></table>
+</div>
+<p>Intervals condition on the saved measurement parameters. They do not describe treatment effects or policy-value uncertainty.</p>
+<div class="downloads">
+<a download="" href="/smartworks-demo/examples/sequoia-model.json">Download saved model and preferences</a>
+<a download="" href="/smartworks-demo/examples/sequoia-preferences.json">Download preference records</a>
+<a download="" href="/smartworks-demo/examples/sequoia-design.json">Download source design</a>
+</div>
+<h2>Simulation evidence</h2>
+<div class="evidence">
+<figure><img alt="Parameter recovery and preference prediction in repeated simulated datasets" src="/smartworks-demo/static/examples/sequoia_validation.png"/><figcaption>Repeated parameter recovery and held-out preference prediction from the manuscript.</figcaption></figure>
+<figure><img alt="Volcano, spider, violin, and swimmer plots of explicitly simulated records" src="/smartworks-demo/static/examples/clinical_templates.png"/><figcaption>Separate simulated oncology reporting templates rendered in R. These are not patient results or validation of the preference model.</figcaption></figure>
+</div>
+<p><a href="https://github.com/yatingz205/SEQUOIA">Development repository (private)</a> · <a href="https://github.com/ElvisCuiHan/SMARTWorks">Development repository (private)</a> · <a href="/smartworks-demo/licenses/">Licenses</a></p>
+</main>
+<script>
+const stage = document.getElementById('stage');
+const subject = document.getElementById('subject');
+let data;
+function render() {
+  const row = data.records.find(r => String(r.stage) === stage.value && String(r.subject_id) === subject.value);
+  document.getElementById('weights').replaceChildren();
+  if (!row) return;
+  data.endpoint_titles.forEach((title, i) => {
+    const tr = document.createElement('tr');
+    const name = document.createElement('td'); name.textContent = title; tr.append(name);
+    const weight = document.createElement('td'); weight.className = 'weight-cell';
+    const value = document.createElement('span'); value.textContent = row.mean[i].toFixed(3);
+    const track = document.createElement('div'); track.className = 'weight-track';
+    const fill = document.createElement('div'); fill.className = 'weight-fill'; fill.style.width = `${Math.max(0, Math.min(1, row.mean[i])) * 100}%`;
+    track.append(fill); weight.append(value, track); tr.append(weight);
+    const sd = document.createElement('td'); sd.textContent = row.sd[i].toFixed(3); tr.append(sd);
+    const interval = document.createElement('td'); interval.textContent = `${row.lower[i].toFixed(3)} to ${row.upper[i].toFixed(3)}`; tr.append(interval);
+    document.getElementById('weights').append(tr);
+  });
+  document.getElementById('count').textContent = `${data.records.filter(r => String(r.stage) === stage.value).length} test subjects`;
+}
+fetch('/smartworks-demo/examples/sequoia-preferences.json').then(r => { if (!r.ok) throw new Error('Example unavailable'); return r.json(); }).then(result => {
+  data = result;
+  [...new Set(data.records.map(r => r.stage))].sort((a,b) => a-b).forEach(value => stage.add(new Option(`Stage ${value}`, String(value))));
+  [...new Set(data.records.map(r => String(r.subject_id)))].forEach(value => subject.add(new Option(value, value)));
+  stage.addEventListener('change', render); subject.addEventListener('change', render); render();
+}).catch(() => { document.getElementById('count').textContent = 'Saved example unavailable'; });
+</script>
+</body></html>

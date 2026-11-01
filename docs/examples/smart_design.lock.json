@@ -1,0 +1,90 @@
+{
+  "design_object_id": "smartworks-chronic-pain-v1",
+  "estimands": {
+    "primary": "Mean week-24 preference-weighted utility under each embedded dynamic treatment regime",
+    "primary_contrast": "Difference between the regime with the highest estimated value and each alternative regime",
+    "supporting": "Stage-2 treatment advantage conditional on baseline pain, baseline function, stage-1 action, and preference weight"
+  },
+  "outcomes": [
+    {
+      "assessment_week": 24,
+      "name": "week24_pain",
+      "role": "utility component",
+      "scale": "0 to 10; lower is better"
+    },
+    {
+      "assessment_week": 24,
+      "name": "week24_function",
+      "role": "utility component",
+      "scale": "0 to 100; higher is better"
+    }
+  ],
+  "preference": {
+    "scale": "0 prioritizes pain relief; 1 prioritizes physical function",
+    "utility_definition": "(1 - weight) * normalized pain relief + weight * normalized physical function",
+    "variable": "function_preference_weight"
+  },
+  "protocol_version": "synthetic-protocol-v1.0",
+  "reporting": {
+    "artifact_count": 6,
+    "human_review_required": true,
+    "intended_use": "Methodology development, education, and reproducibility testing"
+  },
+  "response_definition": {
+    "assessment_week": 8,
+    "name": "week-8 responder",
+    "pain_reduction_threshold": 0.3,
+    "requires_no_unacceptable_burden": true,
+    "rule": "At least 30 percent reduction from baseline pain and no unacceptable treatment burden"
+  },
+  "sap": {
+    "analysis_population": "All randomized participants with observed stage eligibility and week-24 outcomes, analyzed according to their randomized SMART path",
+    "bootstrap_replicates": 200,
+    "missing_data_strategy": "No missing outcomes are generated in the synthetic example; an operational analysis requires a separately specified missing-data estimand and sensitivity analysis",
+    "primary_model": "Inverse-probability-weighted embedded-regime mean estimator using the known sequential randomization probabilities",
+    "supporting_model": "Stage-2 linear Q-learning model with treatment interactions for baseline pain and preference weight",
+    "uncertainty_method": "Percentile nonparametric bootstrap"
+  },
+  "schema_version": "1.0",
+  "simulation": {
+    "complete_outcomes": true,
+    "scenario_id": "preference-sensitive-moderate-tailoring",
+    "seed": 2026
+  },
+  "software_version": "0.2.0",
+  "stages": [
+    {
+      "actions": [
+        "digital coaching",
+        "standard care"
+      ],
+      "decision": "Initial intervention",
+      "eligibility": "All randomized participants",
+      "randomization_probabilities": {
+        "digital coaching": 0.5,
+        "standard care": 0.5
+      },
+      "stage": 1
+    },
+    {
+      "actions": [
+        "augment with clinician support",
+        "switch to combined behavioral care"
+      ],
+      "decision": "Treatment adaptation at week 8",
+      "eligibility": "Week-8 non-responders",
+      "randomization_probabilities": {
+        "augment with clinician support": 0.5,
+        "switch to combined behavioral care": 0.5
+      },
+      "stage": 2
+    }
+  ],
+  "study_context": {
+    "follow_up_weeks": 24,
+    "population": "Adults with chronic musculoskeletal pain",
+    "purpose": "Synthetic reproducibility example; not an operational clinical protocol",
+    "sample_size": 600
+  },
+  "title": "Two-stage SMART for adaptive chronic pain management"
+}

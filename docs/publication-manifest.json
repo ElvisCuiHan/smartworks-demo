@@ -1,0 +1,237 @@
+{
+  "scope": "browser-only demonstration; synthetic saved outputs; no fitting or LLM service",
+  "base_path": "/smartworks-demo/",
+  "author_release_confirmation": "2026-10-30",
+  "files": [
+    {
+      "path": ".nojekyll",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "analytics/index.html",
+      "bytes": 8141,
+      "sha256": "a7beac189c131ce3c869ceb2c4a185d5f83ea44061e10337cbc722eb289a4e7d"
+    },
+    {
+      "path": "design/assets/index-LY0bV2-n.js",
+      "bytes": 399237,
+      "sha256": "dd81e66ae9f6c08b648f1b4aea86cea0d542326c6dae97912b9ec167bfab8e49"
+    },
+    {
+      "path": "design/assets/index-vAPdsZZL.css",
+      "bytes": 40889,
+      "sha256": "d3a8e8eb2459bc67b511c691f20d20d67aca81b9594893bd179a15cb48f47ac0"
+    },
+    {
+      "path": "design/examples/example-paper-validation.json",
+      "bytes": 13317,
+      "sha256": "0143ba419b416e7a9e1a63e9ce0b959547f9dec732bdc76345db6a984606acab"
+    },
+    {
+      "path": "design/examples/example-smart-depression-preference.json",
+      "bytes": 12102,
+      "sha256": "687034f45b6729eab664019f25855c385762fac0b1b748cd9f7d6ee179bd9708"
+    },
+    {
+      "path": "design/examples/example-smart-depression.json",
+      "bytes": 3784,
+      "sha256": "a276918983a7706e530a6fac190eca5dcbde889b1b0133082903a07d5684672e"
+    },
+    {
+      "path": "design/examples/index.json",
+      "bytes": 197,
+      "sha256": "06892e10770a63927b2dbb5c07e1e5e803041e6f1c3d5a6e0abd47b57787961a"
+    },
+    {
+      "path": "design/index.html",
+      "bytes": 463,
+      "sha256": "ae3e360799d9199dc0120cc59bf06d17e6911182a289a05a42b0994f115651ab"
+    },
+    {
+      "path": "examples/graph.json",
+      "bytes": 20462,
+      "sha256": "b64cea91e345ce27a5f7b30500b5de581b6e635edf931e7ef39764f8a10883a6"
+    },
+    {
+      "path": "examples/index.html",
+      "bytes": 4802,
+      "sha256": "42eb5e0bd48be0623f73eabe5873e30787bba6f7df8e12646b9ad065c8b2bcbb"
+    },
+    {
+      "path": "examples/protocol-preview.json",
+      "bytes": 5949,
+      "sha256": "dd5547a32840b69fa5030ddf91e598dfda9f9860228ab4933e24457da51ff51c"
+    },
+    {
+      "path": "examples/protocol_plan.md",
+      "bytes": 2267,
+      "sha256": "d933cb062af1853b6b5d0f682d331bf1bd62557be850600f3c38aed0432d89ff"
+    },
+    {
+      "path": "examples/sap_draft.md",
+      "bytes": 1974,
+      "sha256": "b46f766c05436812d1684460aed4471711bd2c962da03236728339f53c8ce8d8"
+    },
+    {
+      "path": "examples/sequoia-design.json",
+      "bytes": 13317,
+      "sha256": "0143ba419b416e7a9e1a63e9ce0b959547f9dec732bdc76345db6a984606acab"
+    },
+    {
+      "path": "examples/sequoia-model.json",
+      "bytes": 1422575,
+      "sha256": "19d37cac20c48ce304d226099175c6ea7df19ba98374acc3c050a2aba0ad0d62"
+    },
+    {
+      "path": "examples/sequoia-preferences.json",
+      "bytes": 261917,
+      "sha256": "e95a2d7b4eff0aef888d8af777e04948d070d3052cd26a3d0b68d9b4637e80e2"
+    },
+    {
+      "path": "examples/smart_design.lock.json",
+      "bytes": 3436,
+      "sha256": "07a5102fe954190bc11dbc451dc2e21d04fa34d6fcefc970fbeed954a5df06cd"
+    },
+    {
+      "path": "index.html",
+      "bytes": 50750,
+      "sha256": "1004f327079df9f3fce9332714d39009190c87f507833c60a3eae285a590a48b"
+    },
+    {
+      "path": "licenses/SEQUOIA-Apache-2.0.txt",
+      "bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "path": "licenses/SMARTWorks-MIT.txt",
+      "bytes": 1070,
+      "sha256": "6f92a308f467b31bb2bf47d679e34124af1b9630cfdba8885e936566ef8738f5"
+    },
+    {
+      "path": "licenses/index.html",
+      "bytes": 509,
+      "sha256": "9e2fb5d4f9c50bef9c19c86b12793af137256c98a368cf86e9b674db0c4bdd25"
+    },
+    {
+      "path": "licenses/third-party-notices.txt",
+      "bytes": 29348,
+      "sha256": "3781599b398e3d2b85c590e4be59b13c152de8d27e8a477bf7162a782d7e3df4"
+    },
+    {
+      "path": "luq/index.html",
+      "bytes": 15090,
+      "sha256": "ebb368ccbfcade3fe14560b4d1bddfa264f60385a2a04f0975d247924c27c703"
+    },
+    {
+      "path": "people/index.html",
+      "bytes": 11279,
+      "sha256": "88e10844c7176fa06eee817c91c980982a976732e0a776031e916d29a6a1a809"
+    },
+    {
+      "path": "protocol/index.html",
+      "bytes": 7972,
+      "sha256": "a2ffda634df1c52fcc9757210243f20646aacedb52e6e399d09087e6a439b378"
+    },
+    {
+      "path": "reporting/index.html",
+      "bytes": 8123,
+      "sha256": "1b4134fb848064b7933c520415f6e0853076311d6dba7a3c004cc8bebf4680f5"
+    },
+    {
+      "path": "sap/example/index.html",
+      "bytes": 2655,
+      "sha256": "00196ed8ff2402e11d987325282e92d3aa5f92ddc709e9ecd813746f220d3aec"
+    },
+    {
+      "path": "sap/index.html",
+      "bytes": 9364,
+      "sha256": "739e7ce10d3df45749b58f8e157ae9d3edccdf46b2a17ffbc82152835603c107"
+    },
+    {
+      "path": "sap/launch/index.html",
+      "bytes": 213,
+      "sha256": "75cea7581ca36e33fec9dea5460cb2425bebf475da1aa9e8ca6ae2b6f1a6fbc5"
+    },
+    {
+      "path": "sequoia/index.html",
+      "bytes": 10656,
+      "sha256": "dcb17ad280f1ca4b3b29aec5f89ac42f63e4c936c07cae987b7d13062638f259"
+    },
+    {
+      "path": "sequoia/launch/index.html",
+      "bytes": 203,
+      "sha256": "90ff6e4f1fd1bbf51a8090c62f2fe1e2650ae6a9bbf40c69e2d1d6eb34305c4d"
+    },
+    {
+      "path": "static/elvis.png",
+      "bytes": 537087,
+      "sha256": "3cf8b6c084e721cfd192fe61a129d8857366da5eb5bbdf9986be9aa7cfad89ee"
+    },
+    {
+      "path": "static/elvis_card.png",
+      "bytes": 7770153,
+      "sha256": "1b30e82c1f9bb6c6ed1d3d8760104c40bfedc0ab663b5ab3154fc10a7d16167e"
+    },
+    {
+      "path": "static/examples/clinical_templates.png",
+      "bytes": 457538,
+      "sha256": "f1fcb5e022d73f35ec3e5b80ccc034bfb86a4076907088ba5e6185e452e7adf4"
+    },
+    {
+      "path": "static/examples/sequoia_validation.png",
+      "bytes": 63174,
+      "sha256": "fd9b63caa25eca9f5835ca4467afc97ed5a72b99d9b9be1c01839e4577430aa3"
+    },
+    {
+      "path": "static/hi.jpg",
+      "bytes": 227028,
+      "sha256": "28d0151110a4f57f6f11e089a26474916424df572a74bb04fdbaedd023c62d9f"
+    },
+    {
+      "path": "static/hi2.mp4",
+      "bytes": 5707500,
+      "sha256": "9951aa13f802362527bfadabb722d795d538061c47fe63ec01d8e8d5ba63cb47"
+    },
+    {
+      "path": "static/logo4.png",
+      "bytes": 261858,
+      "sha256": "0f4428ad10a7ae37bb0068e14025c335aa40ea3c766e1c315d21d9947138db89"
+    },
+    {
+      "path": "static/public-demo.css",
+      "bytes": 3550,
+      "sha256": "1785a5c0e296ba509160f4ae95480c989cab01dea2c65dab4e4843bcfaddc1bb"
+    },
+    {
+      "path": "static/sapai_hero_mood.png",
+      "bytes": 111422,
+      "sha256": "7b886127b898f7bf335e427b9f385a3e6edfbd639e665dbf3703460159b80918"
+    },
+    {
+      "path": "static/sequoia_logo.svg",
+      "bytes": 1808,
+      "sha256": "d0cafda9fbcec15ff1fb63d053f2a24ebebfee6438b50b5898bb24b6b38bc4e0"
+    },
+    {
+      "path": "static/ucla.png",
+      "bytes": 97420,
+      "sha256": "13ef069bd9087c2fed70e4516b86c48b37702c2547a47dd57aec79cce940f447"
+    },
+    {
+      "path": "static/unc.png",
+      "bytes": 423542,
+      "sha256": "bc4ef5423d361deae052bc81957b34a3ccd27591bf9485bc70f12808683fbd69"
+    },
+    {
+      "path": "static/yating.jpeg",
+      "bytes": 29049,
+      "sha256": "81903bf462425743b5b2bfcf27b3c999709b253643549993c01b4af66b1e3048"
+    },
+    {
+      "path": "static/zju.png",
+      "bytes": 56912,
+      "sha256": "40b429b6731e8f3a7f948c9179e851162bf43e47531c2c13940ac479138124dd"
+    }
+  ]
+}

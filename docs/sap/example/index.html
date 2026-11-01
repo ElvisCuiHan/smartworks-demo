@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>SAP example | SMARTWorks</title>
+<link href="/smartworks-demo/static/public-demo.css" rel="stylesheet"/>
+</head>
+<body class="public-page">
+<header>
+<a class="brand" href="/smartworks-demo/"><img alt="" src="/smartworks-demo/static/logo4.png"/>SMARTWorks</a>
+<nav><a href="/smartworks-demo/design/">Design workspace</a><a href="/smartworks-demo/sap/">SAP Studio</a><a href="/smartworks-demo/examples/">Simulation results</a></nav>
+</header>
+<main>
+<h1>Protocol and SAP example</h1>
+<p class="scope">Synthetic chronic-pain SMART. These saved documents come from the deterministic SMARTWorks renderer, not a live language-model call. They are illustrative drafts, not approved clinical documents. Protocol upload and AI generation require the downloadable Streamlit application and a model provider.</p>
+<div aria-label="Example document" class="controls" role="group">
+<button aria-pressed="true" data-document="protocol_plan.md">Protocol / plan</button>
+<button aria-pressed="false" data-document="sap_draft.md">SAP draft</button>
+<button aria-pressed="false" data-document="smart_design.lock.json">Study design</button>
+</div>
+<pre aria-live="polite" id="document"></pre>
+<div class="downloads">
+<a download="" href="/smartworks-demo/examples/protocol_plan.md">Download protocol / plan</a>
+<a download="" href="/smartworks-demo/examples/sap_draft.md">Download SAP draft</a>
+<a download="" href="/smartworks-demo/examples/smart_design.lock.json">Download study design</a>
+<a href="https://github.com/ElvisCuiHan/SMARTWorks#run-sapauto">Development repository (private)</a>
+</div>
+</main>
+<script>
+let requestNumber = 0;
+async function show(file) {
+  const request = ++requestNumber;
+  document.getElementById('document').textContent = 'Loading saved document...';
+  try {
+    const response = await fetch(`/smartworks-demo/examples/${file}`);
+    if (!response.ok) throw new Error('Document unavailable');
+    const text = await response.text();
+    if (request !== requestNumber) return;
+    document.getElementById('document').textContent = text;
+    document.querySelectorAll('[data-document]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.document === file)));
+  } catch {
+    if (request === requestNumber) document.getElementById('document').textContent = 'Saved document unavailable';
+  }
+}
+document.querySelectorAll('[data-document]').forEach(button => button.addEventListener('click', () => show(button.dataset.document)));
+show('protocol_plan.md');
+</script>
+</body></html>

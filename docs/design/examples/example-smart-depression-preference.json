@@ -1,0 +1,319 @@
+{
+  "nodes": [
+    {
+      "id": "fe-pref-1",
+      "type": "fe",
+      "position": { "x": 40, "y": 120 },
+      "data": {
+        "label": "Stage 1: Initial randomization",
+        "eligibility": {
+          "title": "MDD + preference baseline",
+          "description": "Adults 18-65 with major depressive disorder, HAMD-17 >= 16, baseline preference battery complete, and no medication change in the prior 6 weeks"
+        },
+        "randomization": "equal",
+        "arms": [
+          { "title": "SSRI + digital CBT", "description": "Start SSRI and weekly app-supported CBT modules with measurement-based symptom tracking" },
+          { "title": "SNRI + activation coach", "description": "Start SNRI and behavioral activation coaching focused on sleep, activity, and functional recovery" },
+          { "title": "Shared decision toolkit", "description": "Clinician-guided decision aid that incorporates endpoint weights and treatment-burden preferences" }
+        ],
+        "stage": 1,
+        "theme": {
+          "accent": "#2563eb",
+          "eligibilityFill": "#eff6ff",
+          "armFill": "#dbeafe",
+          "armFillAlt": "#e0f2fe",
+          "text": "#0f172a",
+          "shadow": "#2563eb"
+        }
+      }
+    },
+    {
+      "id": "fe-pref-2",
+      "type": "fe",
+      "position": { "x": 360, "y": 20 },
+      "data": {
+        "label": "Stage 2: Early remission",
+        "eligibility": {
+          "title": "Week-4 remission",
+          "description": "HAMD-17 <= 7 by week 4 with no serious adverse event and patient preference still aligned with assigned regimen"
+        },
+        "randomization": "conditional",
+        "arms": [
+          { "title": "Continue + taper visits", "description": "Maintain current medication and taper visit frequency with relapse monitoring" },
+          { "title": "Wellness booster", "description": "Continue medication and add sleep, activity, and adherence reinforcement sessions" }
+        ],
+        "stage": 2,
+        "theme": {
+          "accent": "#059669",
+          "eligibilityFill": "#ecfdf5",
+          "armFill": "#d1fae5",
+          "armFillAlt": "#ccfbf1",
+          "text": "#064e3b",
+          "shadow": "#059669"
+        }
+      }
+    },
+    {
+      "id": "fe-pref-3",
+      "type": "fe",
+      "position": { "x": 360, "y": 190 },
+      "data": {
+        "label": "Stage 2: Partial response",
+        "eligibility": {
+          "title": "Residual symptoms",
+          "description": "25-49% HAMD-17 improvement or persistent functional impairment, with no intolerable adverse event"
+        },
+        "randomization": "conditional",
+        "arms": [
+          { "title": "Augment psychotherapy", "description": "Add structured psychotherapy while continuing the initial medication" },
+          { "title": "Add bupropion", "description": "Add bupropion when fatigue, anhedonia, or sexual side effects are prominent" },
+          { "title": "Dose optimize", "description": "Measurement-based dose optimization with side-effect checks every 2 weeks" }
+        ],
+        "stage": 2,
+        "theme": {
+          "accent": "#d97706",
+          "eligibilityFill": "#fffbeb",
+          "armFill": "#fef3c7",
+          "armFillAlt": "#ffedd5",
+          "text": "#78350f",
+          "shadow": "#d97706"
+        }
+      }
+    },
+    {
+      "id": "fe-pref-4",
+      "type": "fe",
+      "position": { "x": 360, "y": 390 },
+      "data": {
+        "label": "Stage 2: Non-response or safety",
+        "eligibility": {
+          "title": "Non-response / burden",
+          "description": "<25% HAMD-17 improvement, clinically meaningful side-effect burden, or patient preference mismatch by week 4"
+        },
+        "randomization": "conditional",
+        "arms": [
+          { "title": "Switch class", "description": "Switch to a different pharmacologic class with a 2-week safety follow-up" },
+          { "title": "Collaborative care", "description": "Escalate to care-manager review, adherence support, and psychiatric consult" }
+        ],
+        "stage": 2,
+        "theme": {
+          "accent": "#dc2626",
+          "eligibilityFill": "#fef2f2",
+          "armFill": "#fee2e2",
+          "armFillAlt": "#ffe4e6",
+          "text": "#7f1d1d",
+          "shadow": "#dc2626"
+        }
+      }
+    },
+    {
+      "id": "fe-pref-5",
+      "type": "fe",
+      "position": { "x": 760, "y": 50 },
+      "data": {
+        "label": "Stage 3: Sustained remission",
+        "eligibility": {
+          "title": "Stable at week 12",
+          "description": "Sustained remission at week 12 with acceptable treatment burden and adherence >= 80%"
+        },
+        "randomization": "conditional",
+        "arms": [
+          { "title": "Monthly monitoring", "description": "Low-touch monitoring and medication maintenance" },
+          { "title": "Relapse prevention", "description": "Structured relapse-prevention plan with patient-selected warning signs" }
+        ],
+        "stage": 3,
+        "theme": {
+          "accent": "#0d9488",
+          "eligibilityFill": "#f0fdfa",
+          "armFill": "#ccfbf1",
+          "armFillAlt": "#d1fae5",
+          "text": "#134e4a",
+          "shadow": "#0d9488"
+        }
+      }
+    },
+    {
+      "id": "fe-pref-6",
+      "type": "fe",
+      "position": { "x": 760, "y": 260 },
+      "data": {
+        "label": "Stage 3: Preference optimization",
+        "eligibility": {
+          "title": "Residual burden",
+          "description": "Residual symptoms or high visit, medication, or side-effect burden after Stage-2 adaptation"
+        },
+        "randomization": "conditional",
+        "arms": [
+          { "title": "Simplify regimen", "description": "Reduce visit intensity or medication complexity when burden dominates preference weights" },
+          { "title": "Intensify support", "description": "Add care-manager contact and preference-tailored adherence support" }
+        ],
+        "stage": 3,
+        "theme": {
+          "accent": "#7c3aed",
+          "eligibilityFill": "#f5f3ff",
+          "armFill": "#ede9fe",
+          "armFillAlt": "#fae8ff",
+          "text": "#3b0764",
+          "shadow": "#7c3aed"
+        }
+      }
+    },
+    {
+      "id": "fe-pref-7",
+      "type": "fe",
+      "position": { "x": 760, "y": 455 },
+      "data": {
+        "label": "Stage 3: Rescue pathway",
+        "eligibility": {
+          "title": "Persistent non-response",
+          "description": "Persistent non-response, suicidal ideation flag, or adverse-event pattern requiring structured escalation"
+        },
+        "randomization": "conditional",
+        "arms": [
+          { "title": "Specialty referral", "description": "Refer for specialty psychiatry review and advanced treatment discussion" },
+          { "title": "Switch + safety review", "description": "Switch medication class with weekly safety review for 4 weeks" },
+          { "title": "High-touch care", "description": "Collaborative-care escalation with family or care-partner involvement if consented" }
+        ],
+        "stage": 3,
+        "theme": {
+          "accent": "#be123c",
+          "eligibilityFill": "#fff1f2",
+          "armFill": "#ffe4e6",
+          "armFillAlt": "#fee2e2",
+          "text": "#881337",
+          "shadow": "#be123c"
+        }
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-pref-1-2",
+      "source": "fe-pref-1",
+      "target": "fe-pref-2",
+      "type": "smoothstep",
+      "animated": true,
+      "style": { "stroke": "#059669", "strokeWidth": 2.4 },
+      "markerEnd": { "type": "arrowclosed", "color": "#059669" }
+    },
+    {
+      "id": "e-pref-1-3",
+      "source": "fe-pref-1",
+      "target": "fe-pref-3",
+      "type": "smoothstep",
+      "animated": true,
+      "style": { "stroke": "#d97706", "strokeWidth": 2.4 },
+      "markerEnd": { "type": "arrowclosed", "color": "#d97706" }
+    },
+    {
+      "id": "e-pref-1-4",
+      "source": "fe-pref-1",
+      "target": "fe-pref-4",
+      "type": "smoothstep",
+      "animated": true,
+      "style": { "stroke": "#dc2626", "strokeWidth": 2.4 },
+      "markerEnd": { "type": "arrowclosed", "color": "#dc2626" }
+    },
+    {
+      "id": "e-pref-2-5",
+      "source": "fe-pref-2",
+      "target": "fe-pref-5",
+      "type": "smoothstep",
+      "animated": true,
+      "style": { "stroke": "#0d9488", "strokeWidth": 2.4 },
+      "markerEnd": { "type": "arrowclosed", "color": "#0d9488" }
+    },
+    {
+      "id": "e-pref-3-6",
+      "source": "fe-pref-3",
+      "target": "fe-pref-6",
+      "type": "smoothstep",
+      "animated": true,
+      "style": { "stroke": "#7c3aed", "strokeWidth": 2.4 },
+      "markerEnd": { "type": "arrowclosed", "color": "#7c3aed" }
+    },
+    {
+      "id": "e-pref-4-7",
+      "source": "fe-pref-4",
+      "target": "fe-pref-7",
+      "type": "smoothstep",
+      "animated": true,
+      "style": { "stroke": "#be123c", "strokeWidth": 2.4 },
+      "markerEnd": { "type": "arrowclosed", "color": "#be123c" }
+    }
+  ],
+  "primaryObjective": {
+    "endpoints": [
+      {
+        "title": "Depression Symptom Severity",
+        "description": "HAMD-17 total score at 24 weeks. Lower scores indicate less severe depressive symptoms.",
+        "endpointType": "continuous"
+      },
+      {
+        "title": "Functional Recovery",
+        "description": "Ordinal Sheehan Disability Scale recovery category at 24 weeks.",
+        "endpointType": "ordinal"
+      },
+      {
+        "title": "Treatment Burden",
+        "description": "Patient-reported burden score combining visit load, side effects, and medication complexity.",
+        "endpointType": "ordinal"
+      },
+      {
+        "title": "Sustained Remission",
+        "description": "Binary indicator of remission at both weeks 12 and 24 without rescue escalation.",
+        "endpointType": "nominal"
+      }
+    ]
+  },
+  "covariates": {
+    "demographics": [
+      { "title": "Age", "description": "Age in years at enrollment", "type": "continuous" },
+      { "title": "Sex", "description": "Biological sex at birth", "type": "binary" },
+      { "title": "Insurance Access", "description": "Access category for psychotherapy and medication coverage", "type": "categorical" }
+    ],
+    "responseEligibility": [
+      { "title": "Baseline HAMD-17", "description": "Baseline symptom severity score", "type": "continuous" },
+      { "title": "Week-4 HAMD-17 Change", "description": "Percent reduction from baseline at week 4", "type": "continuous" },
+      { "title": "Adverse Event Burden", "description": "Clinician-rated adverse-event burden used for safety tailoring", "type": "ordinal" },
+      { "title": "Adherence", "description": "Medication or app adherence percentage through week 4", "type": "continuous" }
+    ],
+    "other": [
+      { "title": "Comorbid Anxiety", "description": "GAD-7 >= 10 at baseline", "type": "binary" },
+      { "title": "Prior SSRI Exposure", "description": "Any SSRI treatment in the past 2 years", "type": "binary" },
+      { "title": "Digital Access", "description": "Reliable smartphone or web access for digital CBT modules", "type": "binary" }
+    ]
+  },
+  "preference": {
+    "items": [
+      {
+        "title": "Endpoint Weight Ranking",
+        "modelType": "rank",
+        "question": "Rank the endpoint domains from most to least important for your treatment decision.",
+        "rankTargets": [
+          "Depression Symptom Severity",
+          "Functional Recovery",
+          "Treatment Burden",
+          "Sustained Remission"
+        ],
+        "numLevels": ""
+      },
+      {
+        "title": "Treatment Burden Tolerance",
+        "modelType": "ordinal",
+        "question": "How much treatment burden would you accept for a moderate improvement in symptoms?",
+        "rankTargets": [],
+        "numLevels": 5
+      },
+      {
+        "title": "Shared Decision Preference",
+        "modelType": "nominal",
+        "question": "Which decision style best matches your preference: clinician-led, shared, or patient-led?",
+        "rankTargets": [],
+        "numLevels": 3
+      }
+    ],
+    "collectionStages": [1, 2, 3]
+  },
+  "dropOrder": ["outcome", "covariates", "preference"]
+}

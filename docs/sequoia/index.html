@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>SEQUOIA | SMARTWorks</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet"/>
+<style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      color: #0f172a;
+      background:
+        radial-gradient(880px 420px at 8% -12%, rgba(34, 211, 238, 0.14), transparent 58%),
+        radial-gradient(860px 440px at 96% 2%, rgba(16, 185, 129, 0.12), transparent 62%),
+        linear-gradient(180deg, #f8fbff 0%, #fffaf3 48%, #f7fffb 100%);
+    }
+    .shell {
+      width: min(1180px, calc(100vw - 40px));
+      margin: 0 auto;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.35rem 0 1rem;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.9rem;
+      color: #0f172a;
+      text-decoration: none;
+    }
+    .brand img {
+      width: 58px;
+      height: 58px;
+      object-fit: contain;
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.08);
+    }
+    .brand-title {
+      font-size: clamp(1.55rem, 2vw, 2rem);
+      font-weight: 900;
+      letter-spacing: -0.045em;
+      line-height: 1;
+    }
+    .brand-sub {
+      margin-top: 0.35rem;
+      color: #94a3b8;
+      font-size: 0.7rem;
+      font-weight: 900;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      padding: 0 0.9rem;
+      border-radius: 999px;
+      color: #64748b;
+      font-size: 0.9rem;
+      font-weight: 850;
+      text-decoration: none;
+    }
+    .nav a:hover {
+      color: #0f172a;
+      background: rgba(255, 255, 255, 0.78);
+    }
+    .nav .primary {
+      color: #fff;
+      background: linear-gradient(135deg, #2563eb, #10b981);
+      box-shadow: 0 18px 32px -22px rgba(37, 99, 235, 0.9);
+    }
+    .module-card {
+      margin: 2.2rem 0 4rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(360px, 0.78fr);
+      gap: 3.6rem;
+      align-items: center;
+      min-height: 640px;
+      padding: clamp(2rem, 5vw, 4.9rem);
+      border-radius: 24px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.82));
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 32px 80px rgba(30, 41, 59, 0.08), 0 16px 40px rgba(37, 99, 235, 0.08);
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.4rem 1.05rem;
+      border-radius: 999px;
+      color: #2563eb;
+      background: rgba(37, 99, 235, 0.08);
+      border: 1px solid rgba(37, 99, 235, 0.2);
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      margin-bottom: 2.2rem;
+    }
+    .chip::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 0 6px rgba(16, 185, 129, 0.13);
+    }
+    h1 {
+      margin: 0;
+      max-width: 640px;
+      color: #0f172a;
+      font-size: clamp(2.35rem, 3.4vw, 3.25rem);
+      font-weight: 900;
+      letter-spacing: -0.045em;
+      line-height: 1.05;
+    }
+    h1 span {
+      background: linear-gradient(90deg, #2563eb 0%, #22d3ee 42%, #10b981 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .tagline {
+      margin-top: 1.6rem;
+      font-family: "Instrument Serif", serif;
+      color: #2563eb;
+      font-size: clamp(1.45rem, 2.1vw, 1.9rem);
+      font-style: italic;
+    }
+    .summary {
+      margin: 1.4rem 0 0;
+      max-width: 650px;
+      color: #64748b;
+      font-size: 1.12rem;
+      font-weight: 650;
+      line-height: 1.78;
+    }
+    .action-row {
+      display: flex;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+    }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 1.2rem;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 900;
+      text-decoration: none;
+      color: #fff;
+      background: linear-gradient(135deg, #2563eb, #10b981);
+      box-shadow: 0 18px 32px -22px rgba(37, 99, 235, 0.9);
+    }
+    .button.secondary {
+      color: #334155;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      box-shadow: none;
+    }
+    .pill-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin-top: 2rem;
+      max-width: 660px;
+    }
+    .pill {
+      min-height: 112px;
+      padding: 1rem 1.1rem;
+      border-left: 4px solid #10b981;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.82);
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.06);
+      color: #475569;
+      line-height: 1.35;
+    }
+    .pill strong {
+      display: block;
+      color: #0f172a;
+      font-size: 1rem;
+      margin-bottom: 0.35rem;
+    }
+    .visual {
+      justify-self: end;
+      width: 100%;
+    }
+    .logo-panel {
+      display: grid;
+      place-items: center;
+      min-height: 360px;
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 28% 24%, rgba(34, 211, 238, 0.18), transparent 34%),
+        radial-gradient(circle at 82% 76%, rgba(16, 185, 129, 0.18), transparent 36%),
+        rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      box-shadow: 0 26px 52px rgba(30, 41, 59, 0.12), 0 12px 30px rgba(37, 99, 235, 0.10);
+    }
+    .logo-panel img {
+      width: min(260px, 72%);
+      height: auto;
+    }
+    .status-strip {
+      margin-top: 1rem;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.8rem;
+    }
+    .status-box {
+      padding: 0.9rem 1rem;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+    }
+    .status-label {
+      color: #94a3b8;
+      font-size: 0.68rem;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .status-value {
+      margin-top: 0.25rem;
+      color: #0f172a;
+      font-size: 0.9rem;
+      font-weight: 850;
+      overflow-wrap: anywhere;
+    }
+    .notice {
+      margin-top: 1rem;
+      padding: 1rem 1.1rem;
+      border-radius: 14px;
+      color: #475569;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      line-height: 1.55;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+    .notice code {
+      color: #2563eb;
+      font-weight: 900;
+    }
+    @media (max-width: 900px) {
+      .topbar { align-items: flex-start; flex-direction: column; }
+      .nav { justify-content: flex-start; }
+      .module-card { grid-template-columns: 1fr; min-height: 0; }
+      .visual { justify-self: stretch; }
+      .pill-grid, .status-strip { grid-template-columns: 1fr; }
+    }
+  </style>
+<link href="/smartworks-demo/static/public-demo.css" rel="stylesheet"/></head>
+<body>
+<header class="shell topbar">
+<a class="brand" href="/smartworks-demo/">
+<img alt="SMARTWorks logo" src="/smartworks-demo/static/logo4.png"/>
+<div>
+<div class="brand-title">SMARTWorks</div>
+<div class="brand-sub">SEQUOIA Module</div>
+</div>
+</a>
+<nav aria-label="SMARTWorks navigation" class="nav">
+<a href="/smartworks-demo/">Home</a>
+<a href="/smartworks-demo/sap/">SAPAuto</a>
+<a href="/smartworks-demo/luq/">LUQ</a>
+<a href="/smartworks-demo/people/">People</a>
+<a class="primary" href="/smartworks-demo/design/">Launch SEQUOIA</a>
+</nav>
+</header><aside class="public-demo-status"><span>Public browser demo · Python services run locally</span><nav aria-label="Demo resources"><a href="/smartworks-demo/design/">Design workspace</a><a href="/smartworks-demo/examples/">Saved results</a><a href="https://github.com/ElvisCuiHan/SMARTWorks">Development repository (private)</a><a href="/smartworks-demo/licenses/">Licenses</a></nav></aside>
+<main class="shell">
+<section class="module-card">
+<div>
+<div class="chip">A SMARTWorks core module</div>
+<h1>SEQUOIA,<br/><span>SMART design with preference learning</span></h1>
+<div class="tagline">Design once. Validate deliberately. Learn patient-centered regimes.</div>
+<p class="summary">
+          SEQUOIA turns a SMART trial sketch into a structured design object, guides data intake for
+          preferences, covariates, actions, and outcomes, then fits latent preference models that can
+          feed downstream simulation, LUQ/Q-learning, SAPAuto, and reporting modules.
+        </p>
+<div class="action-row">
+<a class="button" href="/smartworks-demo/design/">Launch SEQUOIA Workspace</a>
+<a class="button secondary" href="/smartworks-demo/">Back to SMARTWorks</a>
+</div>
+<div aria-label="SEQUOIA workflow summary" class="pill-grid">
+<div class="pill"><strong>Design Object</strong>Stages, eligibility, randomization, arms, endpoints, and covariates.</div>
+<div class="pill"><strong>Data Intake</strong>CSV templates, column mapping, editable previews, and validation checks.</div>
+<div class="pill"><strong>Preference Fit</strong>Logistic, ordinal, normal, rank, and nominal instrument models.</div>
+</div>
+</div>
+<div class="visual">
+<div class="logo-panel">
+<img alt="SEQUOIA logo" src="/smartworks-demo/static/sequoia_logo.svg"/>
+</div>
+<div class="status-strip">
+<div class="status-box">
+<div class="status-label">Workspace</div>
+<div class="status-value">browser-demo</div>
+</div>
+<div class="status-box">
+<div class="status-label">Frontend running</div>
+<div class="status-value">browser-demo</div>
+</div>
+<div class="status-box">
+<div class="status-label">Launch URL</div>
+<div class="status-value">/design/</div>
+</div>
+<div class="status-box">
+<div class="status-label">Backend running</div>
+<div class="status-value">offline</div>
+</div>
+<div class="status-box">
+<div class="status-label">Authors</div>
+<div class="status-value">Elvis Han Cui, Yating Zou</div>
+</div>
+</div>
+<div class="notice">The browser workspace is online. New preference fits require the downloadable Python application.</div>
+</div>
+</section>
+</main>
+</body>
+</html>

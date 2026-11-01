@@ -1,0 +1,124 @@
+{
+  "nodes": [
+    {
+      "id": "fe-example-1",
+      "type": "fe",
+      "position": { "x": 240, "y": 60 },
+      "data": {
+        "label": "Stage 1 Randomization",
+        "eligibility": {
+          "title": "Adults 18–65 with MDD",
+          "description": "Adults 18–65 with MDD, HAMD-17 ≥ 16, no prior SSRI/SNRI in last 6 months"
+        },
+        "randomization": "equal",
+        "arms": [
+          { "title": "Drug A (SSRI)", "description": "SSRI at standard dose for 12 weeks" },
+          { "title": "Drug B (SNRI)", "description": "SNRI at standard dose for 12 weeks" }
+        ],
+        "stage": 1
+      }
+    },
+    {
+      "id": "fe-example-2",
+      "type": "fe",
+      "position": { "x": 60, "y": 240 },
+      "data": {
+        "label": "Responder Pathway",
+        "eligibility": {
+          "title": "Responders",
+          "description": "≥50% reduction in HAMD-17 at week 8"
+        },
+        "randomization": "equal",
+        "arms": [
+          { "title": "Maintenance", "description": "Continue current treatment for 6 months" },
+          { "title": "Augment with Drug C", "description": "Add Drug C (atypical antipsychotic) to current regimen" }
+        ],
+        "stage": 2
+      }
+    },
+    {
+      "id": "fe-example-3",
+      "type": "fe",
+      "position": { "x": 420, "y": 240 },
+      "data": {
+        "label": "Non-Responder Pathway",
+        "eligibility": {
+          "title": "Non-Responders",
+          "description": "<50% reduction in HAMD-17 at week 8"
+        },
+        "randomization": "equal",
+        "arms": [
+          { "title": "Switch to Drug C", "description": "Discontinue current drug and initiate Drug C monotherapy" },
+          { "title": "Intensify dose", "description": "Increase current drug to maximum tolerated dose" }
+        ],
+        "stage": 2
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-example-1-2",
+      "source": "fe-example-1",
+      "target": "fe-example-2",
+      "type": "straight"
+    },
+    {
+      "id": "e-example-1-3",
+      "source": "fe-example-1",
+      "target": "fe-example-3",
+      "type": "straight"
+    }
+  ],
+  "primaryObjective": {
+    "endpoints": [
+      {
+        "title": "Depression Symptom Severity",
+        "description": "HAMD-17 total score at 6 months post-randomization. Lower scores indicate less severe depression.",
+        "endpointType": "continuous"
+      },
+      {
+        "title": "Treatment Response at Week 8",
+        "description": "Binary indicator of ≥50% reduction from baseline HAMD-17 score at week 8.",
+        "endpointType": "nominal"
+      }
+    ]
+  },
+  "covariates": {
+    "demographics": [
+      { "title": "Age", "description": "Age in years at enrollment", "type": "continuous" },
+      { "title": "Sex", "description": "Biological sex (male/female)", "type": "binary" }
+    ],
+    "responseEligibility": [
+      {
+        "title": "Baseline HAMD-17",
+        "description": "Total HAMD-17 score at screening (used as tailoring variable at stage 2)",
+        "type": "continuous"
+      },
+      {
+        "title": "Prior SSRI Exposure",
+        "description": "Any SSRI use in the past 2 years",
+        "type": "binary"
+      }
+    ],
+    "other": [
+      {
+        "title": "Comorbid Anxiety",
+        "description": "GAD-7 ≥ 10 at baseline",
+        "type": "binary"
+      }
+    ]
+  },
+  "preference": {
+    "items": [
+      {
+        "title": "Treatment Regimen Preference",
+        "modelType": "rank",
+        "question": "Please rank the following treatment options from most to least preferred.",
+        "rankTargets": ["Depression Symptom Severity", "Treatment Response at Week 8"],
+        "numLevels": ""
+      }
+    ],
+    "collectionStages": [1, 2]
+  },
+  "dropOrder": ["outcome", "covariates", "preference"]
+}
