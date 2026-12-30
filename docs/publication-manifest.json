@@ -24,6 +24,26 @@
       "sha256": "d3a8e8eb2459bc67b511c691f20d20d67aca81b9594893bd179a15cb48f47ac0"
     },
     {
+      "path": "design/assets/overview-Bd7EKTqH.js",
+      "bytes": 149186,
+      "sha256": "77b47b4cb889c4f83fd637eefd2cada718878aa06cb9668db4ef2dc4da932906"
+    },
+    {
+      "path": "design/assets/overview-index-BCzgtYsX.css",
+      "bytes": 2615,
+      "sha256": "1642766d3a3e1ccf1602fc456f8521ef3408410bd9bc246cdef7d96d0e76afe6"
+    },
+    {
+      "path": "design/assets/overview-overview-decision-gallery-BDjBolr4.png",
+      "bytes": 79653,
+      "sha256": "c3a2e224fb9ea448af4be61a4845d24989b73e004a08d9a2d38ec3195e13ef01"
+    },
+    {
+      "path": "design/assets/overview-overview-decision-gallery-mobile-BcL4nsOU.png",
+      "bytes": 75704,
+      "sha256": "35e8cb1d1cd8a252ce040ef491184da0e29ddb36b06fb8838aec3bbc5fd956a2"
+    },
+    {
       "path": "design/examples/example-paper-validation.json",
       "bytes": 13317,
       "sha256": "0143ba419b416e7a9e1a63e9ce0b959547f9dec732bdc76345db6a984606acab"
@@ -162,6 +182,11 @@
       "path": "sequoia/launch/index.html",
       "bytes": 203,
       "sha256": "90ff6e4f1fd1bbf51a8090c62f2fe1e2650ae6a9bbf40c69e2d1d6eb34305c4d"
+    },
+    {
+      "path": "sequoia/overview/index.html",
+      "bytes": 964,
+      "sha256": "2fd88b8b3f0b0e4ddd446232a8973ac6dd18cbb1331cbbcfc7e38b46b691177c"
     },
     {
       "path": "static/elvis.png",
